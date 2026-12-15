@@ -125,7 +125,7 @@ export const RESEARCH = [
   {
     slug: "square-free-hamiltonian-cycles",
     title: "Square-free Hamiltonian cycles of the hypercube",
-    status: "Published",
+    status: "Preprint",
     date: "2026-11-28",
     summary:
       "Proved that the n-dimensional hypercube has a Hamiltonian cycle with no inscribed square if and only if n ≥ 8, settling a 2010 conjecture by Sagols and Morales-Luna.",
