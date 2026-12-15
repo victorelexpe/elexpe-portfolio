@@ -3,6 +3,7 @@ import {
   EDUCATION,
   HOME_INTRO,
   NOTES,
+  RESEARCH,
   SECTORS,
   SERVICES,
   SIM_RACING,
@@ -37,6 +38,13 @@ export const buildLlmsTxt = ({ full }: { full: boolean }) => {
     "",
     ...EDUCATION.map(
       (item) => `- [${item.institution}](${item.url}): ${item.degree}${item.inProgress ? " (in progress)" : ""}`,
+    ),
+    "",
+    "## Research",
+    "",
+    ...RESEARCH.map(
+      (item) =>
+        `- [${item.title}](${absoluteUrl(`/research#${item.slug}`)}) (${item.status.toLowerCase()}): ${item.summary}${item.links.length ? ` Links: ${item.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : ""}`,
     ),
     "",
     "## Notes",

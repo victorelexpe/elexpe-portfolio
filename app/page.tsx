@@ -11,6 +11,7 @@ import {
   ABOUT_BIO,
   HOME_INTRO,
   NOTES,
+  RESEARCH,
   WORK_EXPERIENCE,
 } from "@/lib/constants";
 import { pageMetadata, siteMetadata } from "@/lib/metadata";
@@ -67,6 +68,27 @@ export default function Page() {
         <section className="mt-20">
           <p className="mb-4 font-sans text-meta text-ink-faint">What I do</p>
           <ServiceStack variant="preview" />
+        </section>
+
+        <section className="mt-20">
+          <p className="mb-4 font-sans text-meta text-ink-faint">Research</p>
+          <ul className="border-t border-rule">
+            {RESEARCH.map((item) => (
+              <li key={item.slug} className="border-b border-rule">
+                <Link href={`/research#${item.slug}`} className="group block py-5">
+                  <span className="flex flex-wrap items-center gap-x-2">
+                    <span className="font-serif text-note-title text-ink transition-colors group-hover:text-accent">
+                      {item.title}
+                    </span>
+                    <span className="rounded-full bg-accent/10 px-2 py-0.5 font-sans text-xs uppercase tracking-wide text-accent">
+                      {item.status}
+                    </span>
+                  </span>
+                  <span className="mt-1 block max-w-2xl font-serif text-ink-muted">{item.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-20">

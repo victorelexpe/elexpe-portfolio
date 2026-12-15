@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/what-i-do", priority: 0.8 },
     { path: "/experience", priority: 0.8 },
+    { path: "/research", priority: 0.8 },
     { path: "/notes", priority: 0.8 },
     { path: "/sim-racing", priority: 0.4 },
   ];

@@ -44,6 +44,7 @@ export const WORK_EXPERIENCE = [
 export const NAV_LINKS = [
   { href: "/what-i-do", label: "What I do" },
   { href: "/experience", label: "Experience" },
+  { href: "/research", label: "Research" },
   { href: "/notes", label: "Notes" },
   { href: "/sim-racing", label: "Sim racing" },
 ];
@@ -117,6 +118,36 @@ export type SimLap = {
   estimated?: boolean;
   game?: "ACC" | "iRacing";
 };
+
+export type ResearchLink = { label: string; href: string };
+
+export const RESEARCH = [
+  {
+    slug: "square-free-hamiltonian-cycles",
+    title: "Square-free Hamiltonian cycles of the hypercube",
+    status: "Published",
+    date: "2026-11-28",
+    summary:
+      "Proved that the n-dimensional hypercube has a Hamiltonian cycle with no inscribed square if and only if n ≥ 8, settling a 2010 conjecture by Sagols and Morales-Luna.",
+    detail:
+      "SAT certificates rule out every case up to n = 7. From n = 8 on, a lifting construction turns a base pair in dimension n into one in dimension n + 3, and that whole half of the theorem is formally verified in Lean 4. AI agents proposed; exact verifiers decided.",
+    links: [
+      { label: "Preprint", href: "https://doi.org/10.5281/zenodo.24638273" },
+      { label: "Code and certificates", href: "https://github.com/victorelexpe/inscribed-squares-hypercube" },
+    ] as ResearchLink[],
+  },
+  {
+    slug: "insulin-dosing-safety",
+    title: "Safety of open-source insulin-dosing algorithms",
+    status: "In progress",
+    date: "2026-12-15",
+    summary:
+      "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing and formal verification.",
+    detail:
+      "Thousands of people with type 1 diabetes let these systems decide their insulin every five minutes. Findings go to the maintainers first and are published once fixes ship.",
+    links: [] as ResearchLink[],
+  },
+];
 
 export const NOTES = [
   {
