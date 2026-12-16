@@ -142,7 +142,7 @@ export const RESEARCH = [
     status: "In progress",
     date: "2026-12-15",
     summary:
-      "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing and formal verification.",
+      "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing.",
     detail:
       "Thousands of people with type 1 diabetes let these systems decide their insulin every five minutes. Findings go to the maintainers first and are published once fixes ship.",
     links: [] as ResearchLink[],
