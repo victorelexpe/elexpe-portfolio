@@ -137,6 +137,20 @@ export const RESEARCH = [
     ] as ResearchLink[],
   },
   {
+    slug: "cercar-la-liebre",
+    title: "Cercar la liebre, Alfonso X's hunt game, solved",
+    status: "Preprint",
+    date: "2026-12-15",
+    summary:
+      "Solved the hunt game from Alfonso X's Libro de los juegos (1283) under every reading of the rules the manuscript leaves open: the hunters win with twelve pieces in all 18 variants, and the hare wins from the start in none.",
+    detail:
+      "A retrograde-analysis solver and an independent verifier that shares no code with it agree on about 7.3 billion position values across 21 runs. The result confirms the manuscript's claim that the hunters trap the hare with twelve, eleven or ten pieces if they play well.",
+    links: [
+      { label: "Preprint", href: "https://doi.org/10.5281/zenodo.25241831" },
+      { label: "Code and results", href: "https://github.com/victorelexpe/cercar-la-liebre-solved" },
+    ] as ResearchLink[],
+  },
+  {
     slug: "insulin-dosing-safety",
     title: "Safety of open-source insulin-dosing algorithms",
     status: "In progress",
