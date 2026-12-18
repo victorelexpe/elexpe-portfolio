@@ -18,6 +18,10 @@ export type Locale = "en" | "es";
 export const PATHS = {
   home: { en: "/", es: "/es" },
   consulting: { en: "/consulting", es: "/es/consultoria" },
+  aiVerification: {
+    en: "/consulting/ai-verification",
+    es: "/es/consultoria/verificacion-de-ia",
+  },
   dataPlatforms: {
     en: "/consulting/google-cloud-data-platforms",
     es: "/es/consultoria/plataformas-de-datos-google-cloud",
@@ -79,9 +83,9 @@ const en = {
   sectors: SECTORS,
   untangleAlt: "Nine tangled lines that end up parallel and in order",
   consulting: {
-    title: "Data, cloud, and AI consulting",
+    title: "AI, data, and cloud consulting",
     intro:
-      "Three layers that depend on each other. AI is only as good as the data underneath it, and both need infrastructure that someone can still operate a year from now.",
+      "Building software is no longer the slow part. Knowing what to build, whether it works, and who answers for it still is. That is the part I help with.",
     when: "When to call me",
     sectors: "Sectors",
   },
@@ -121,9 +125,9 @@ const es: Copy = {
     notes: "Notas",
   },
   home: {
-    intro: "Construyo sistemas de datos, cloud e IA que siguen teniendo sentido cuando pasa la moda.",
+    intro: "La IA ya construye casi cualquier cosa. Yo hago que puedas fiarte de ella.",
     offer:
-      "Consultoría de datos, cloud e IA desde Madrid. Ayudo a empresas a construir plataformas en Google Cloud, a arreglar las que ya cuesta cambiar y a llevar la IA de la demo al uso diario.",
+      "Consultoría de IA, datos y cloud desde Madrid. Compruebo sistemas de IA antes de que dependas de ellos, pongo límites a lo que pueden hacer los agentes y construyo software con pruebas de que funciona.",
     seeExperience: "Ver mi experiencia",
     cycleAlt:
       "Una sola línea que recorre los 256 vértices de un cubo de ocho dimensiones y vuelve al punto de partida",
@@ -168,25 +172,31 @@ const es: Copy = {
   ],
   services: [
     {
-      title: "Plataformas de datos",
+      title: "Verificación de IA",
       description:
-        "Pipelines, modelos y gobierno del dato en los que los equipos puedan confiar hoy y que se sigan entendiendo dentro de un año.",
-      problem: "Nadie se fía del todo de los números, y cada informe nuevo empieza de cero.",
+        "Una comprobación independiente de un sistema de IA antes de que dependas de él: cómo falla, cada cuánto y si alguien se daría cuenta.",
+      problem: "La IA funciona en la demo y nadie sabe decir cuándo va a fallar.",
+      link: { href: PATHS.aiVerification.es, label: "Cómo verifico un sistema de IA" },
+    },
+    {
+      title: "Agentes con límites",
+      description:
+        "Qué puede hacer un agente por su cuenta, qué aprueba una persona y cómo se para. Y después, llevarlo al uso diario.",
+      problem: "Quieres que un agente actúe por ti y no tienes claro qué dejarle hacer.",
+      link: { href: PATHS.aiProduction.es, label: "De la demo de IA al uso diario" },
+    },
+    {
+      title: "Datos que una IA pueda usar",
+      description:
+        "Plataformas de datos en Google Cloud con significado, permisos y origen claros, para que personas y agentes partan de los mismos hechos.",
+      problem: "Tu IA suena muy segura y los datos que tiene debajo se contradicen.",
       link: { href: PATHS.dataPlatforms.es, label: "Plataformas de datos en Google Cloud" },
     },
     {
-      title: "Arquitectura cloud",
+      title: "Software construido y verificado",
       description:
-        "Infraestructura en Google Cloud aburrida en el mejor sentido: observable, con los costes controlados y fácil de cambiar.",
-      problem: "La factura de la nube no deja de crecer y nadie se atreve a tocar lo que funciona.",
-      link: { href: PATHS.bigqueryCosts.es, label: "Reducir costes de BigQuery" },
-    },
-    {
-      title: "IA en producción",
-      description:
-        "Llevar la IA de una demo prometedora a algo que la gente usa a diario, con evaluación, controles y una persona responsable.",
-      problem: "La demo de IA impresionó a todo el mundo, pero nunca llegó a usarse de verdad.",
-      link: { href: PATHS.aiProduction.es, label: "De la demo de IA al uso diario" },
+        "Lo construyo con IA y lo compruebo como si no fuera mío. Antes decidimos si hay que construirlo, comprarlo o descartarlo.",
+      problem: "Sabes lo que necesitas y construirlo siempre parecía demasiado lento o demasiado caro.",
     },
   ],
   sectors: [
@@ -197,16 +207,16 @@ const es: Copy = {
   ],
   untangleAlt: "Nueve líneas enredadas que acaban paralelas y en orden",
   consulting: {
-    title: "Consultoría de datos, cloud e IA",
+    title: "Consultoría de IA, datos y cloud",
     intro:
-      "Tres capas que dependen unas de otras. La IA solo es tan buena como los datos que tiene debajo, y ambas necesitan una infraestructura que alguien pueda seguir operando dentro de un año.",
+      "Construir software ya no es la parte lenta. Saber qué construir, si funciona y quién responde por ello, sí. En esa parte es en la que ayudo.",
     when: "Cuándo llamarme",
     sectors: "Sectores",
   },
   contact: {
     href: ES_EMAIL_HREF,
     project: "Cuéntame tu proyecto",
-    pitch: "¿Tienes entre manos una plataforma de datos, cloud o IA y necesitas ayuda? Cuéntamelo.",
+    pitch: "¿Quieres construir algo o no te fías del todo de tu IA? Cuéntamelo.",
     hint: "Bastan unas líneas: qué tienes hoy, qué no funciona y para cuándo lo necesitas.",
   },
 };

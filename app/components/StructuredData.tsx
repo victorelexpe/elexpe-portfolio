@@ -188,7 +188,7 @@ export const ConsultingStructuredData = ({ locale }: { locale: Locale }) => (
         "@type": "Service",
         name: service.title,
         description: service.description,
-        url: absoluteUrl(service.link.href),
+        url: absoluteUrl(service.link?.href ?? PATHS.consulting[locale]),
         provider: { "@id": PERSON_ID },
       })),
     }}
@@ -204,13 +204,12 @@ export const ServicePageStructuredData = ({ id, locale }: { id: ServicePageId; l
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Service",
-            "@id": `${url}#service`,
-            name: page.name,
+            ...(page.guide
+              ? { "@type": "TechArticle", headline: page.title, author: { "@id": PERSON_ID }, inLanguage: locale }
+              : { "@type": "Service", name: page.name, provider: { "@id": PERSON_ID } }),
             description: page.description,
             url,
             mainEntityOfPage: url,
-            provider: { "@id": PERSON_ID },
           },
           {
             "@type": "BreadcrumbList",

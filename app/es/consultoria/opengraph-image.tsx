@@ -7,6 +7,6 @@ export const alt = "Consultoría — Victor Elexpe";
 export default function OgImage() {
   return renderOgCard({
     eyebrow: "Consultoría",
-    title: "Plataformas de datos, arquitectura cloud e IA en producción",
+    title: "Verificación de IA, agentes en producción y plataformas de datos",
   });
 }

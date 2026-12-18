@@ -4,9 +4,9 @@ import { PATHS } from "@/lib/copy";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  absoluteTitle: "Victor Elexpe — Consultoría de datos, cloud e IA en Madrid",
+  absoluteTitle: "Victor Elexpe — Consultoría de IA, datos y cloud en Madrid",
   description:
-    "Consultoría de datos, cloud e IA en Madrid. Plataformas de datos, arquitectura en Google Cloud y sistemas de IA que funcionan en producción.",
+    "Consultoría de IA, datos y cloud en Madrid. Verifico sistemas de IA antes de que dependas de ellos, pongo límites a los agentes y construyo software fiable.",
   path: PATHS.home.es,
   type: "profile",
   locale: "es",

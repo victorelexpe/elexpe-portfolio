@@ -10,11 +10,13 @@ export const ServiceList = ({ services }: { services: Copy["services"] }) => (
         <div className="lg:col-span-5">
           <h3 className="text-lead font-semibold">{service.title}</h3>
           <p className="mt-2 max-w-md text-ink-muted">{service.description}</p>
-          <p className="mt-4">
-            <Link href={service.link.href} className="link font-medium">
-              {service.link.label}
-            </Link>
-          </p>
+          {service.link ? (
+            <p className="mt-4">
+              <Link href={service.link.href} className="link font-medium">
+                {service.link.label}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </li>
     ))}

@@ -3,11 +3,11 @@ import { ContactButton } from "@/components/ContactButton";
 import { PageHeader } from "@/components/PageHeader";
 import { ServicePageStructuredData } from "@/components/StructuredData";
 import { COPY, PATHS, type Locale } from "@/lib/copy";
-import { SERVICE_LABELS, SERVICE_PAGE_IDS, SERVICE_PAGES, type ServicePageId } from "@/lib/servicePages";
+import { GUIDE_LABELS, SERVICE_LABELS, SERVICE_PAGE_IDS, SERVICE_PAGES, type ServicePageId } from "@/lib/servicePages";
 
 export const ServicePageView = ({ id, locale }: { id: ServicePageId; locale: Locale }) => {
   const page = SERVICE_PAGES[locale][id];
-  const labels = SERVICE_LABELS[locale];
+  const labels = { ...SERVICE_LABELS[locale], ...(page.guide ? GUIDE_LABELS[locale] : {}) };
   const { contact } = COPY[locale];
 
   return (

@@ -4,9 +4,9 @@ import { PATHS } from "@/lib/copy";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Data, Cloud & AI Consulting",
+  title: "AI, Data & Cloud Consulting",
   description:
-    "Consulting on data platforms, Google Cloud architecture, and AI in production, by Victor Elexpe in Madrid. Experience in telecom, media, and insurance.",
+    "Consulting on AI verification, agents in production, and data platforms on Google Cloud, by Victor Elexpe in Madrid. Experience in telecom, media, and insurance.",
   path: PATHS.consulting.en,
   languages: PATHS.consulting,
 });

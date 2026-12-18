@@ -9,10 +9,10 @@ export const SOCIAL_LINKS = {
 };
 
 export const HOME_INTRO =
-  "I build data, cloud, and AI systems designed to still make sense once the hype fades.";
+  "AI can build almost anything now. I make sure you can trust what it builds.";
 
 export const HOME_OFFER =
-  "I'm a data, cloud, and AI consultant based in Madrid. I help companies build platforms on Google Cloud, fix the ones that have become hard to change, and get AI out of the demo and into daily use.";
+  "I'm an AI, data, and cloud consultant based in Madrid. I check AI systems before you depend on them, set limits on what agents can do, and build software with evidence that it works.";
 
 export const WORK_EXPERIENCE: { company: string; role: string; url: string; current?: boolean }[] = [
   {
@@ -52,27 +52,40 @@ export const NAV_LINKS = [
   { href: "/sim-racing", label: "Sim racing" },
 ];
 
-export const SERVICES = [
+type Service = {
+  title: string;
+  description: string;
+  problem: string;
+  link?: { href: string; label: string };
+};
+
+export const SERVICES: Service[] = [
   {
-    title: "Data platforms",
+    title: "AI verification",
     description:
-      "Pipelines, models, and governance that teams can trust today and still understand a year from now.",
-    problem: "Nobody fully trusts the numbers, and every new report starts from scratch.",
+      "An independent check of an AI system before you depend on it: how it fails, how often, and whether anyone would notice.",
+    problem: "The AI works in the demo, and nobody can say when it will fail.",
+    link: { href: "/consulting/ai-verification", label: "How I verify an AI system" },
+  },
+  {
+    title: "Agents with limits",
+    description:
+      "What an agent may do alone, what a person approves, and how to stop it. Then taking it to daily use.",
+    problem: "You want an agent to act for you, and you are not sure what to let it do.",
+    link: { href: "/consulting/ai-in-production", label: "From AI demo to daily use" },
+  },
+  {
+    title: "Data an AI can use",
+    description:
+      "Data platforms on Google Cloud with clear meaning, permissions, and origin, so people and agents work from the same facts.",
+    problem: "Your AI sounds confident, and the data underneath it contradicts itself.",
     link: { href: "/consulting/google-cloud-data-platforms", label: "Data platforms on Google Cloud" },
   },
   {
-    title: "Cloud architecture",
+    title: "Software built and verified",
     description:
-      "Infrastructure on Google Cloud that is boring in the best way: observable, cost-aware, and easy to change.",
-    problem: "The cloud bill keeps growing, and nobody dares to touch what is running.",
-    link: { href: "/consulting/bigquery-cost-optimization", label: "Reduce BigQuery costs" },
-  },
-  {
-    title: "AI in production",
-    description:
-      "Taking AI from a promising demo to something people rely on every day, with evaluation, guardrails, and a clear owner.",
-    problem: "The AI demo impressed everyone, but it never became something people use.",
-    link: { href: "/consulting/ai-in-production", label: "From AI demo to daily use" },
+      "I build it with AI and check it as if I had not. We first decide whether it should be built, bought, or left out.",
+    problem: "You know what you need, and building it always seemed too slow or too expensive.",
   },
 ];
 
@@ -414,7 +427,7 @@ export const NOTES = [
 ];
 
 export const CONTACT_PITCH =
-  "Building a data, cloud, or AI platform and need a second pair of hands? Tell me about it.";
+  "Have something to build, or an AI you don't fully trust? Tell me about it.";
 
 export const CONTACT_EMAIL_HREF = `${SOCIAL_LINKS.EMAIL}?subject=${encodeURIComponent("Project inquiry")}`;
 

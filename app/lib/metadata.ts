@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const siteMetadata = {
-  title: "Victor Elexpe — Data, Cloud & AI Consultant in Madrid",
+  title: "Victor Elexpe — AI, Data & Cloud Consultant in Madrid",
   description:
-    "Data, cloud, and AI consultant in Madrid. I build data platforms, Google Cloud architecture, and AI systems that work in production.",
+    "AI, data, and cloud consultant in Madrid. I verify AI systems before you depend on them, set limits for agents, and build software you can trust.",
   siteUrl: "https://elexpe.dev",
   siteName: "Victor Elexpe",
   author: "Victor Elexpe",
@@ -14,6 +14,7 @@ export const siteMetadata = {
     "Victor Elexpe",
     "AI Platform Architect",
     "AI consultant Madrid",
+    "AI verification",
     "Data consultant",
     "Google Cloud consultant",
     "Data Engineer",

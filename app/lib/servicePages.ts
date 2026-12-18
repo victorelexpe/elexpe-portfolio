@@ -1,8 +1,10 @@
 import { PATHS, type Locale } from "./copy";
 
-export type ServicePageId = "dataPlatforms" | "bigqueryCosts" | "aiProduction";
+export type ServicePageId = "aiVerification" | "dataPlatforms" | "bigqueryCosts" | "aiProduction";
 
 export type ServicePage = {
+  // A free guide rather than something I sell.
+  guide?: boolean;
   // Short name, for links and breadcrumbs.
   name: string;
   title: string;
@@ -38,6 +40,20 @@ export const SERVICE_LABELS = {
   },
 };
 
+// A guide uses the same page with its own headings.
+export const GUIDE_LABELS = {
+  en: {
+    signs: "Signs you are paying too much",
+    work: "What to check",
+    notNeeded: "When it is not worth it",
+  },
+  es: {
+    signs: "Señales de que pagas de más",
+    work: "Qué revisar",
+    notNeeded: "Cuándo no merece la pena",
+  },
+};
+
 // Bytes billed per query pattern. Literals are removed from the pattern, so the
 // same report run with different dates counts as one.
 const costQuery = (comment: string) => `-- ${comment}
@@ -59,6 +75,75 @@ const HYPERCUBE = "/research/square-free-hamiltonian-cycles";
 
 export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> = {
   en: {
+    aiVerification: {
+      name: "AI verification",
+      title: "Find out how far you can trust your AI",
+      metaTitle: "AI Verification: Independent AI System Review",
+      description:
+        "Independent verification of AI agents and AI-built software before you depend on them: how they fail, how often, and what to fix before launch.",
+      intro:
+        "I test AI systems and AI-built software independently, so that you decide whether to launch with evidence and not with a good impression.",
+      signs: [
+        "You are about to launch, and the only proof is that the demo went well.",
+        "Your software is now written by AI faster than anyone can review it.",
+        "The supplier says it is accurate, and you have no way to check.",
+        "A mistake would cost you money, customers, or someone's safety.",
+      ],
+      work: [
+        {
+          title: "Write down the promises",
+          text: "What the system must always do and what it must never do, in sentences precise enough to be tested.",
+        },
+        {
+          title: "Look for the failures",
+          text: "Real cases, rare cases, and deliberate attempts to break it, including instructions hidden in the content it reads.",
+        },
+        {
+          title: "Check it independently",
+          text: "The check must not rely on the system it is checking. Where an exact answer exists, a program decides and not another model.",
+        },
+        {
+          title: "Test the checks",
+          text: "Plant known errors and confirm they are caught. A check that never fails proves nothing.",
+        },
+        {
+          title: "Report in plain words",
+          text: "What holds, what fails, how often, what was not tested, and what each failure could cost you.",
+        },
+        {
+          title: "Leave it running",
+          text: "The checks stay with your team and run again with every change of model, prompt, or code.",
+        },
+      ],
+      notNeeded:
+        "If a person reviews every result anyway and a mistake costs a few minutes, use the tool and keep an eye on it. A formal check would cost more than the errors.",
+      background: {
+        text: "This is how I do research. To solve a medieval board game, I had a second program, sharing no code with the first, recompute about 7.3 billion results. Then I planted five bugs on purpose to see whether the comparison would notice. It caught all five.",
+        link: { href: "/research/cercar-la-liebre", label: "Read how it was checked" },
+      },
+      faq: [
+        {
+          question: "Can you guarantee that an AI will not fail?",
+          answer:
+            "No, and be careful with anyone who does. What can be established is how it fails, how often in the cases tested, and whether the failure is caught before it does harm.",
+        },
+        {
+          question: "Can't another AI do the checking?",
+          answer:
+            "It helps to find problems, and I use it for that. But two similar models can share the same blind spot, so the final decision rests on exact checks where they exist and on a person where they do not.",
+        },
+        {
+          question: "Is this a legal certification?",
+          answer:
+            "No. It is a technical review. It can give your legal or compliance team useful evidence, but it does not replace their work or an official assessment.",
+        },
+        {
+          question: "Do you need our source code?",
+          answer:
+            "It helps, but it is not essential. Much can be learned from outside, by testing how the system behaves. The report will say what could not be checked.",
+        },
+      ],
+    },
     dataPlatforms: {
       name: "Data platforms on Google Cloud",
       title: "Data platforms on Google Cloud",
@@ -66,10 +151,10 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       description:
         "Consulting to build or repair a data platform on Google Cloud: ingestion, BigQuery models, data quality, and governance your team can run without me.",
       intro:
-        "I design and repair data platforms on Google Cloud, so that a number means the same thing in every report and your own team can change the system without fear.",
+        "I design and repair data platforms on Google Cloud, so that a number means the same thing in every report, and in every answer an AI gives from it.",
       signs: [
         "Two reports answer the same question with different numbers.",
-        "Adding a data source takes weeks, and only one person knows how.",
+        "Your AI assistant gives wrong answers because nobody wrote down what the data means.",
         "Pipelines fail silently, and the business finds out before you do.",
         "You are moving to Google Cloud and do not want to carry the old mess with you.",
       ],
@@ -88,7 +173,7 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
         },
         {
           title: "Access and governance",
-          text: "Who owns each dataset, who can see it, and where personal data lives.",
+          text: "Who owns each dataset, which people and agents can read it, and where personal data lives.",
         },
         {
           title: "Infrastructure as code",
@@ -124,13 +209,14 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       ],
     },
     bigqueryCosts: {
-      name: "BigQuery cost reduction",
-      title: "Reduce your BigQuery costs",
-      metaTitle: "BigQuery Cost Optimization Consulting",
+      guide: true,
+      name: "Guide: reduce BigQuery costs",
+      title: "How to reduce your BigQuery costs",
+      metaTitle: "How to Reduce BigQuery Costs",
       description:
         "Find out what drives your BigQuery bill and bring it down: expensive queries, partitioning, pricing model, storage, and limits. Includes a query to start today.",
       intro:
-        "I find what is driving your BigQuery bill, fix the part that matters, and leave limits in place so that it does not creep back.",
+        "A short guide to finding what drives your BigQuery bill, fixing the part that matters, and stopping it from creeping back. You can do most of it yourself.",
       signs: [
         "The bill grows faster than your data or your number of users.",
         "Nobody can say which team, report, or pipeline is spending the money.",
@@ -179,9 +265,9 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       },
       faq: [
         {
-          question: "How much can we save?",
+          question: "How much can I save?",
           answer:
-            "I cannot tell you honestly before seeing where the money goes. That is why the first step is the breakdown: it shows how much is avoidable and whether it is worth continuing.",
+            "Nobody can say honestly before seeing where the money goes. That is why the first step is the breakdown: it shows how much is avoidable and whether it is worth continuing.",
         },
         {
           question: "Does LIMIT make a query cheaper?",
@@ -191,12 +277,12 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
         {
           question: "Is it better to pay per query or for capacity?",
           answer:
-            "It depends on the shape of your usage. Occasional queries tend to suit paying per data processed; heavy, steady workloads often suit capacity. Your job history lets us compare both before changing anything.",
+            "It depends on the shape of your usage. Occasional queries tend to suit paying per data processed; heavy, steady workloads often suit capacity. Your job history lets you compare both before changing anything.",
         },
         {
-          question: "Do you need access to our data?",
+          question: "Can an AI do this for me?",
           answer:
-            "Not to find the cause. Job metadata and table sizes are enough to start, although query text can contain values from your data, so access should be agreed first.",
+            "A good part of it, yes: give it the results of the query above and it will suggest sensible changes. Check that the rewritten query returns the same data before you replace the old one, and decide yourself what can be deleted.",
         },
       ],
     },
@@ -271,6 +357,75 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
     },
   },
   es: {
+    aiVerification: {
+      name: "Verificación de IA",
+      title: "Descubre hasta dónde puedes fiarte de tu IA",
+      metaTitle: "Verificación y auditoría técnica de IA",
+      description:
+        "Verificación independiente de agentes de IA y de software hecho con IA antes de depender de ellos: cómo fallan, cada cuánto y qué arreglar antes de lanzar.",
+      intro:
+        "Pongo a prueba, de forma independiente, sistemas de IA y software hecho con IA, para que decidas si lanzar con pruebas y no con una buena impresión.",
+      signs: [
+        "Estás a punto de lanzar y la única prueba es que la demo salió bien.",
+        "La IA ya escribe tu software más rápido de lo que nadie puede revisarlo.",
+        "El proveedor dice que acierta y no tienes forma de comprobarlo.",
+        "Un error te costaría dinero, clientes o la seguridad de alguien.",
+      ],
+      work: [
+        {
+          title: "Escribir las promesas",
+          text: "Qué debe hacer siempre el sistema y qué no debe hacer nunca, en frases tan precisas que se puedan probar.",
+        },
+        {
+          title: "Buscar los fallos",
+          text: "Casos reales, casos raros e intentos deliberados de romperlo, incluidas las instrucciones escondidas en el contenido que lee.",
+        },
+        {
+          title: "Comprobar por separado",
+          text: "La comprobación no puede depender del sistema que comprueba. Donde hay una respuesta exacta, decide un programa y no otro modelo.",
+        },
+        {
+          title: "Probar las pruebas",
+          text: "Introducir errores conocidos y confirmar que se detectan. Una prueba que nunca falla no demuestra nada.",
+        },
+        {
+          title: "Contarlo claro",
+          text: "Qué aguanta, qué falla, cada cuánto, qué no se ha probado y qué podría costarte cada fallo.",
+        },
+        {
+          title: "Dejarlo funcionando",
+          text: "Las pruebas se quedan en tu equipo y se repiten con cada cambio de modelo, de prompt o de código.",
+        },
+      ],
+      notNeeded:
+        "Si una persona revisa todos los resultados y un error cuesta unos minutos, usa la herramienta y échale un ojo. Una verificación formal costaría más que los errores.",
+      background: {
+        text: "Así es como investigo. Para resolver un juego de mesa medieval, hice que un segundo programa, sin código en común con el primero, recalculara unos 7.300 millones de resultados. Después introduje cinco errores a propósito para ver si la comparación los notaba. Detectó los cinco.",
+        link: { href: "/research/cercar-la-liebre", label: "Ver cómo se comprobó (en inglés)" },
+      },
+      faq: [
+        {
+          question: "¿Puedes garantizar que una IA no va a fallar?",
+          answer:
+            "No, y desconfía de quien lo haga. Lo que sí se puede saber es cómo falla, cada cuánto en los casos probados y si el fallo se detecta antes de hacer daño.",
+        },
+        {
+          question: "¿No puede comprobarlo otra IA?",
+          answer:
+            "Ayuda a encontrar problemas, y la uso para eso. Pero dos modelos parecidos pueden tener el mismo punto ciego, así que la decisión final se apoya en comprobaciones exactas donde las hay y en una persona donde no.",
+        },
+        {
+          question: "¿Es una certificación legal?",
+          answer:
+            "No. Es una revisión técnica. Puede dar pruebas útiles a tu equipo legal o de cumplimiento, pero no sustituye su trabajo ni una evaluación oficial.",
+        },
+        {
+          question: "¿Necesitas nuestro código fuente?",
+          answer:
+            "Ayuda, pero no es imprescindible. Se puede aprender mucho desde fuera, probando cómo se comporta el sistema. El informe dirá qué no se ha podido comprobar.",
+        },
+      ],
+    },
     dataPlatforms: {
       name: "Plataformas de datos en Google Cloud",
       title: "Plataformas de datos en Google Cloud",
@@ -278,10 +433,10 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       description:
         "Consultoría para construir o arreglar tu plataforma de datos en Google Cloud: ingesta, modelos en BigQuery, calidad y gobierno del dato.",
       intro:
-        "Diseño y arreglo plataformas de datos en Google Cloud para que un número signifique lo mismo en todos los informes y tu equipo pueda cambiar el sistema sin miedo.",
+        "Diseño y arreglo plataformas de datos en Google Cloud para que un número signifique lo mismo en todos los informes y en cada respuesta que una IA saque de ellos.",
       signs: [
         "Dos informes responden a la misma pregunta con números distintos.",
-        "Añadir una fuente de datos lleva semanas y solo una persona sabe hacerlo.",
+        "Tu asistente de IA responde mal porque nadie ha escrito qué significan los datos.",
         "Los pipelines fallan en silencio y negocio se entera antes que tú.",
         "Vas a migrar a Google Cloud y no quieres llevarte el desorden contigo.",
       ],
@@ -300,7 +455,7 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
         },
         {
           title: "Accesos y gobierno",
-          text: "Quién responde de cada conjunto de datos, quién puede verlo y dónde están los datos personales.",
+          text: "Quién responde de cada conjunto de datos, qué personas y agentes pueden leerlo y dónde están los datos personales.",
         },
         {
           title: "Infraestructura como código",
@@ -336,13 +491,14 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       ],
     },
     bigqueryCosts: {
-      name: "Reducción de costes de BigQuery",
-      title: "Reduce tus costes de BigQuery",
-      metaTitle: "Reducir costes de BigQuery: consultoría",
+      guide: true,
+      name: "Guía: reducir costes de BigQuery",
+      title: "Cómo reducir tus costes de BigQuery",
+      metaTitle: "Cómo reducir costes de BigQuery",
       description:
         "Descubre por qué sube tu factura de BigQuery y cómo bajarla: consultas caras, particiones, modelo de precios, almacenamiento y límites. Con una consulta para empezar hoy.",
       intro:
-        "Encuentro qué hace subir tu factura de BigQuery, arreglo lo que de verdad pesa y dejo límites puestos para que no vuelva a crecer sin que nadie se entere.",
+        "Una guía breve para encontrar qué hace subir tu factura de BigQuery, arreglar lo que de verdad pesa y evitar que vuelva a crecer sin que nadie se entere. La mayor parte puedes hacerla tú.",
       signs: [
         "La factura crece más rápido que tus datos o que tus usuarios.",
         "Nadie sabe decir qué equipo, informe o pipeline está gastando el dinero.",
@@ -391,9 +547,9 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
       },
       faq: [
         {
-          question: "¿Cuánto podemos ahorrar?",
+          question: "¿Cuánto puedo ahorrar?",
           answer:
-            "No puedo decírtelo con honestidad sin ver antes en qué se va el dinero. Por eso el primer paso es el desglose: muestra cuánto se puede evitar y si merece la pena seguir.",
+            "Nadie puede decirlo con honestidad sin ver antes en qué se va el dinero. Por eso el primer paso es el desglose: muestra cuánto se puede evitar y si merece la pena seguir.",
         },
         {
           question: "¿Usar LIMIT abarata una consulta?",
@@ -406,9 +562,9 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
             "Depende de cómo lo uses. A las consultas esporádicas les suele convenir el pago por datos procesados; a las cargas grandes y constantes, a menudo, la capacidad. Con tu historial de trabajos se pueden comparar las dos antes de cambiar nada.",
         },
         {
-          question: "¿Necesitas acceso a nuestros datos?",
+          question: "¿Puede hacerlo una IA por mí?",
           answer:
-            "Para encontrar la causa, no. Para empezar bastan los metadatos de los trabajos y el tamaño de las tablas, aunque el texto de las consultas puede contener valores de tus datos, así que conviene acordar antes el acceso.",
+            "Una buena parte, sí: dale los resultados de la consulta de arriba y te propondrá cambios razonables. Antes de sustituir una consulta, comprueba que la nueva devuelve los mismos datos, y decide tú qué se puede borrar.",
         },
       ],
     },
