@@ -2,6 +2,7 @@ import { EDUCATION, NOTES, SERVICES, SOCIAL_LINKS, WORK_EXPERIENCE } from "@/lib
 import { COPY, PATHS, type Locale } from "@/lib/copy";
 import { absoluteUrl, siteMetadata } from "@/lib/metadata";
 import { researchPath, type ResearchResult } from "@/lib/research";
+import { SERVICE_LABELS, SERVICE_PAGES, type ServicePageId } from "@/lib/servicePages";
 
 type Note = (typeof NOTES)[number];
 
@@ -187,9 +188,50 @@ export const ConsultingStructuredData = ({ locale }: { locale: Locale }) => (
         "@type": "Service",
         name: service.title,
         description: service.description,
-        url: absoluteUrl(PATHS.consulting[locale]),
+        url: absoluteUrl(service.link.href),
         provider: { "@id": PERSON_ID },
       })),
     }}
   />
 );
+
+export const ServicePageStructuredData = ({ id, locale }: { id: ServicePageId; locale: Locale }) => {
+  const page = SERVICE_PAGES[locale][id];
+  const url = absoluteUrl(PATHS[id][locale]);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: page.name,
+            description: page.description,
+            url,
+            mainEntityOfPage: url,
+            provider: { "@id": PERSON_ID },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: locale === "es" ? "Inicio" : "Home",
+                item: absoluteUrl(PATHS.home[locale]),
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: SERVICE_LABELS[locale].consulting,
+                item: absoluteUrl(PATHS.consulting[locale]),
+              },
+              { "@type": "ListItem", position: 3, name: page.name, item: url },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+};

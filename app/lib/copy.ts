@@ -12,12 +12,24 @@ import {
   SOCIAL_LINKS,
 } from "./constants";
 
-// Home and Consulting exist in both languages; everything else is in English.
+// Home, Consulting and its service pages exist in both languages; everything else is in English.
 export type Locale = "en" | "es";
 
 export const PATHS = {
   home: { en: "/", es: "/es" },
   consulting: { en: "/consulting", es: "/es/consultoria" },
+  dataPlatforms: {
+    en: "/consulting/google-cloud-data-platforms",
+    es: "/es/consultoria/plataformas-de-datos-google-cloud",
+  },
+  bigqueryCosts: {
+    en: "/consulting/bigquery-cost-optimization",
+    es: "/es/consultoria/reducir-costes-bigquery",
+  },
+  aiProduction: {
+    en: "/consulting/ai-in-production",
+    es: "/es/consultoria/ia-en-produccion",
+  },
 } as const;
 
 export const localeOf = (pathname: string): Locale =>
@@ -160,18 +172,21 @@ const es: Copy = {
       description:
         "Pipelines, modelos y gobierno del dato en los que los equipos puedan confiar hoy y que se sigan entendiendo dentro de un año.",
       problem: "Nadie se fía del todo de los números, y cada informe nuevo empieza de cero.",
+      link: { href: PATHS.dataPlatforms.es, label: "Plataformas de datos en Google Cloud" },
     },
     {
       title: "Arquitectura cloud",
       description:
         "Infraestructura en Google Cloud aburrida en el mejor sentido: observable, con los costes controlados y fácil de cambiar.",
       problem: "La factura de la nube no deja de crecer y nadie se atreve a tocar lo que funciona.",
+      link: { href: PATHS.bigqueryCosts.es, label: "Reducir costes de BigQuery" },
     },
     {
       title: "IA en producción",
       description:
         "Llevar la IA de una demo prometedora a algo que la gente usa a diario, con evaluación, controles y una persona responsable.",
       problem: "La demo de IA impresionó a todo el mundo, pero nunca llegó a usarse de verdad.",
+      link: { href: PATHS.aiProduction.es, label: "De la demo de IA al uso diario" },
     },
   ],
   sectors: [

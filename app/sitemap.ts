@@ -3,6 +3,7 @@ import { NOTES, RESEARCH } from "./lib/constants";
 import { PATHS } from "./lib/copy";
 import { absoluteUrl, languageUrls } from "./lib/metadata";
 import { RESEARCH_RESULTS, researchPath } from "./lib/research";
+import { SERVICE_PAGE_IDS } from "./lib/servicePages";
 
 // ISO dates sort alphabetically.
 const latestDate = (items: { date: string }[]) =>
@@ -22,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages: languageUrls(PATHS.consulting) },
     })),
+    ...SERVICE_PAGE_IDS.flatMap((id) =>
+      Object.values(PATHS[id]).map((path) => ({
+        path,
+        priority: 0.9,
+        alternates: { languages: languageUrls(PATHS[id]) },
+      })),
+    ),
     { path: "/experience", priority: 0.8 },
     { path: "/research", priority: 0.8, lastModified: latestDate(RESEARCH) },
     { path: "/notes", priority: 0.8, lastModified: latestDate(NOTES) },

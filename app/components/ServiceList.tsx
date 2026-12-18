@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Copy } from "@/lib/copy";
 
 // Each service starts from the problem a client would recognise.
@@ -9,6 +10,11 @@ export const ServiceList = ({ services }: { services: Copy["services"] }) => (
         <div className="lg:col-span-5">
           <h3 className="text-lead font-semibold">{service.title}</h3>
           <p className="mt-2 max-w-md text-ink-muted">{service.description}</p>
+          <p className="mt-4">
+            <Link href={service.link.href} className="link font-medium">
+              {service.link.label}
+            </Link>
+          </p>
         </div>
       </li>
     ))}

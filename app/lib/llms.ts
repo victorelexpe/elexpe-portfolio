@@ -12,7 +12,9 @@ import {
   WORK_EXPERIENCE,
 } from "./constants";
 import { absoluteUrl, siteMetadata } from "./metadata";
+import { PATHS } from "./copy";
 import { researchPath } from "./research";
+import { SERVICE_PAGE_IDS, SERVICE_PAGES } from "./servicePages";
 
 // llms.txt (https://llmstxt.org): a Markdown map of the site for LLMs and agents,
 // built from the same data as the pages so it never drifts.
@@ -28,6 +30,12 @@ export const buildLlmsTxt = ({ full }: { full: boolean }) => {
     "## Consulting",
     "",
     ...SERVICES.map((service) => `- **${service.title}**: ${service.description}`),
+    ...(["en", "es"] as const).flatMap((locale) =>
+      SERVICE_PAGE_IDS.map((id) => {
+        const page = SERVICE_PAGES[locale][id];
+        return `- [${page.name}](${absoluteUrl(PATHS[id][locale])}): ${page.description}`;
+      }),
+    ),
     `- Sectors: ${SECTORS.map((item) => `${item.sector} (${item.company})`).join(", ")}`,
     `- More: [Consulting](${absoluteUrl("/consulting")})`,
     `- In Spanish: [Inicio](${absoluteUrl("/es")}), [Consultoría](${absoluteUrl("/es/consultoria")})`,

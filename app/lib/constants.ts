@@ -58,18 +58,21 @@ export const SERVICES = [
     description:
       "Pipelines, models, and governance that teams can trust today and still understand a year from now.",
     problem: "Nobody fully trusts the numbers, and every new report starts from scratch.",
+    link: { href: "/consulting/google-cloud-data-platforms", label: "Data platforms on Google Cloud" },
   },
   {
     title: "Cloud architecture",
     description:
       "Infrastructure on Google Cloud that is boring in the best way: observable, cost-aware, and easy to change.",
     problem: "The cloud bill keeps growing, and nobody dares to touch what is running.",
+    link: { href: "/consulting/bigquery-cost-optimization", label: "Reduce BigQuery costs" },
   },
   {
     title: "AI in production",
     description:
       "Taking AI from a promising demo to something people rely on every day, with evaluation, guardrails, and a clear owner.",
     problem: "The AI demo impressed everyone, but it never became something people use.",
+    link: { href: "/consulting/ai-in-production", label: "From AI demo to daily use" },
   },
 ];
 
