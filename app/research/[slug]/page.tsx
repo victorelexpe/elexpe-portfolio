@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { ResearchFigure } from "@/components/ResearchFigure";
+import { ResearchFigure, SquareFreeCycleFigure } from "@/components/ResearchFigure";
 import { ResearchLinks } from "@/components/ResearchLinks";
 import { ResearchStructuredData } from "@/components/StructuredData";
 import { pageMetadata, siteMetadata } from "@/lib/metadata";
@@ -72,6 +72,9 @@ export default async function ResearchResultPage({ params }: ResearchResultPageP
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                {result.article.figure === "hypercube" && section.heading === "The answer" ? (
+                  <SquareFreeCycleFigure />
+                ) : null}
               </section>
             ))}
           </div>

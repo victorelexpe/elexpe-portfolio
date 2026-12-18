@@ -9,5 +9,6 @@ export default function OgImage() {
   return renderOgCard({
     eyebrow: "Consultoría de IA, datos y cloud",
     title: COPY.es.home.intro,
+    report: COPY.es.report,
   });
 }

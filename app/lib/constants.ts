@@ -9,10 +9,10 @@ export const SOCIAL_LINKS = {
 };
 
 export const HOME_INTRO =
-  "AI can build almost anything now. I make sure you can trust what it builds.";
+  "Find out how your AI fails before your customers do.";
 
 export const HOME_OFFER =
-  "I'm an AI, data, and cloud consultant based in Madrid. I check AI systems before you depend on them, set limits on what agents can do, and build software with evidence that it works.";
+  "I put your AI system to the test and tell you what holds, what fails, and what to fix before launch. If you don't have one yet, I build it with the same checks.";
 
 export const WORK_EXPERIENCE: { company: string; role: string; url: string; current?: boolean }[] = [
   {

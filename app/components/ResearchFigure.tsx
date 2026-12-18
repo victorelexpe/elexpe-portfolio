@@ -1,3 +1,4 @@
+import { HypercubeCycle } from "@/components/HypercubeCycle";
 import type { ResearchArticle } from "@/lib/constants";
 
 // Q3 drawn as two nested squares. Vertices are indexed by their binary label.
@@ -103,3 +104,16 @@ export const ResearchFigure = ({ figure }: { figure: ResearchArticle["figure"] }
     </figure>
   );
 };
+
+// The counterexample itself, for the section that states the answer.
+export const SquareFreeCycleFigure = () => (
+  <figure className="my-10 bg-signal p-8 sm:p-12">
+    <HypercubeCycle
+      label="One continuous line that visits the 256 corners of an eight-dimensional cube and returns to where it started"
+      className="mx-auto w-full max-w-md"
+    />
+    <figcaption className="mx-auto mt-6 max-w-sm text-center text-meta">
+      One line through all 256 corners of the eight-dimensional cube, with no inscribed square.
+    </figcaption>
+  </figure>
+);

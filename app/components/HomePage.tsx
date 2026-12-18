@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactButton } from "@/components/ContactButton";
-import { HypercubeCycle } from "@/components/HypercubeCycle";
 import { NoteList } from "@/components/NoteList";
 import { ResearchSection } from "@/components/ResearchSection";
+import { SampleReport } from "@/components/SampleReport";
 import { ServiceList } from "@/components/ServiceList";
 import { ProfilePageStructuredData } from "@/components/StructuredData";
 import { WorkList } from "@/components/WorkList";
@@ -12,7 +12,7 @@ import { COPY, PATHS, type Locale } from "@/lib/copy";
 
 export const HomePage = ({ locale }: { locale: Locale }) => {
   const copy = COPY[locale];
-  const { home, contact, services } = copy;
+  const { home, contact, report, sectors, services } = copy;
 
   return (
     <main>
@@ -24,22 +24,29 @@ export const HomePage = ({ locale }: { locale: Locale }) => {
             <h1 className="display text-hero">{home.intro}</h1>
             <p className="mt-8 max-w-xl text-lead">{home.offer}</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <ContactButton href={contact.href} label={contact.project} />
-              <Link href="/experience" hrefLang="en" className="link-plain font-medium">
-                {home.seeExperience}
-              </Link>
+              <ContactButton href={contact.review.href} label={contact.review.label} />
+              <a href={contact.build.href} className="link-plain font-medium">
+                {contact.build.label}
+              </a>
             </div>
           </div>
 
-          <figure className="mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none">
-            <HypercubeCycle label={home.cycleAlt} className="w-full" />
-            <figcaption className="mx-auto mt-4 max-w-sm text-meta">
-              {home.cycleCaption}{" "}
-              <Link href="/research/square-free-hamiltonian-cycles" hrefLang="en" className="link-plain font-medium">
-                {home.cycleLink}
-              </Link>
-            </figcaption>
-          </figure>
+          <div className="lg:col-span-5">
+            <SampleReport report={report} />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink py-7 text-white">
+        <div className="shell flex flex-wrap items-baseline gap-x-10 gap-y-2">
+          <h2 className="text-meta text-white/75">{home.workedAt}</h2>
+          <ul className="flex flex-wrap gap-x-10 gap-y-2">
+            {sectors.map((item) => (
+              <li key={item.company} className="display text-title">
+                {item.company}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -51,6 +58,28 @@ export const HomePage = ({ locale }: { locale: Locale }) => {
             {home.moreConsulting}
           </Link>
         </p>
+      </section>
+
+      <section className="shell pb-20 sm:pb-28">
+        <h2 className="display mb-12 text-page-title">{home.start}</h2>
+        <ol className="grid gap-x-10 gap-y-12 md:grid-cols-3">
+          {home.steps.map((step, index) => (
+            <li key={step.title} className="border-t-2 border-ink pt-4">
+              <h3 className="text-title font-semibold">
+                {index + 1}. {step.title}
+              </h3>
+              <p className="mt-2 text-ink-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12">
+          <a
+            href={contact.review.href}
+            className="inline-block bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-signal hover:text-ink"
+          >
+            {contact.review.label}
+          </a>
+        </div>
       </section>
 
       <ResearchSection copy={copy} />

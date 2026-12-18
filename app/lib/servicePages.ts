@@ -28,6 +28,8 @@ export const SERVICE_LABELS = {
     background: "Where this comes from",
     faq: "Common questions",
     others: "Other ways I can help",
+    receive: "What you receive",
+    receiveText: "A clear answer you can take to whoever decides: launch, fix first, or stop. With the evidence behind every line.",
   },
   es: {
     consulting: "Consultoría",
@@ -37,6 +39,8 @@ export const SERVICE_LABELS = {
     background: "De dónde viene esto",
     faq: "Preguntas frecuentes",
     others: "Otras formas de ayudarte",
+    receive: "Qué recibes",
+    receiveText: "Una respuesta clara para quien tiene que decidir: lanzar, arreglar antes o parar. Con las pruebas detrás de cada línea.",
   },
 };
 

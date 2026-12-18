@@ -13,7 +13,7 @@ export const ConsultingPage = ({ locale }: { locale: Locale }) => {
       <ConsultingStructuredData locale={locale} />
       <PageHeader title={consulting.title} intro={consulting.intro}>
         <div className="mt-10">
-          <ContactButton href={contact.href} label={contact.project} />
+          <ContactButton href={contact.review.href} label={contact.review.label} />
         </div>
         <div className="mt-16">
           <Untangle label={untangleAlt} />

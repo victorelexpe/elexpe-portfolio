@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContactButton } from "@/components/ContactButton";
 import { PageHeader } from "@/components/PageHeader";
+import { SampleReport } from "@/components/SampleReport";
 import { ServicePageStructuredData } from "@/components/StructuredData";
 import { COPY, PATHS, type Locale } from "@/lib/copy";
 import { GUIDE_LABELS, SERVICE_LABELS, SERVICE_PAGE_IDS, SERVICE_PAGES, type ServicePageId } from "@/lib/servicePages";
@@ -8,7 +9,9 @@ import { GUIDE_LABELS, SERVICE_LABELS, SERVICE_PAGE_IDS, SERVICE_PAGES, type Ser
 export const ServicePageView = ({ id, locale }: { id: ServicePageId; locale: Locale }) => {
   const page = SERVICE_PAGES[locale][id];
   const labels = { ...SERVICE_LABELS[locale], ...(page.guide ? GUIDE_LABELS[locale] : {}) };
-  const { contact } = COPY[locale];
+  const { contact, report } = COPY[locale];
+  const isVerification = id === "aiVerification";
+  const cta = isVerification ? contact.review : { href: contact.href, label: contact.project };
 
   return (
     <main>
@@ -23,7 +26,7 @@ export const ServicePageView = ({ id, locale }: { id: ServicePageId; locale: Loc
         }
       >
         <div className="mt-10">
-          <ContactButton href={contact.href} label={contact.project} />
+          <ContactButton href={cta.href} label={cta.label} />
         </div>
       </PageHeader>
 
@@ -51,6 +54,20 @@ export const ServicePageView = ({ id, locale }: { id: ServicePageId; locale: Loc
           </ul>
         </div>
       </section>
+
+      {isVerification ? (
+        <section className="bg-ink py-20 sm:py-28">
+          <div className="shell grid items-center gap-10 lg:grid-cols-12">
+            <div className="text-white lg:col-span-5">
+              <h2 className="display text-page-title">{labels.receive}</h2>
+              <p className="mt-5 max-w-md text-lead text-white/85">{labels.receiveText}</p>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <SampleReport report={report} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {page.example ? (
         <section className="bg-ink py-20 text-white sm:py-28">

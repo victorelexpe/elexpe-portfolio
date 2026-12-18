@@ -47,6 +47,10 @@ export const otherLanguagePath = (pathname: string) => {
   return (page ?? PATHS.home)[to];
 };
 
+// Opens an email with the questions I need answered already written.
+const mailto = (subject: string, questions: string[]) =>
+  `${SOCIAL_LINKS.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(questions.map((question) => `${question}\r\n\r\n`).join("\r\n"))}`;
+
 const en = {
   switchLanguage: { label: "ES", title: "Ver en español" },
   nav: {
@@ -63,12 +67,22 @@ const en = {
   home: {
     intro: HOME_INTRO,
     offer: HOME_OFFER,
-    seeExperience: "See my experience",
-    cycleAlt:
-      "One continuous line that visits the 256 corners of an eight-dimensional cube and returns to where it started",
-    cycleCaption:
-      "One line through all 256 corners of an eight-dimensional cube, with no inscribed square. A 2010 conjecture said it could not exist.",
-    cycleLink: "Read the result",
+    workedAt: "I have worked at",
+    start: "How we start",
+    steps: [
+      {
+        title: "You write to me",
+        text: "Three lines about what you have, or what you want to build. The email already has the questions in it.",
+      },
+      {
+        title: "We talk it through",
+        text: "We look at what a failure would cost you and what is worth checking. If you don't need me, I'll say so.",
+      },
+      {
+        title: "You get a fixed proposal",
+        text: "Scope, dates, and price in writing before any work starts, so you know what you are buying.",
+      },
+    ],
     work: "Where I have worked",
     current: "Now",
     allResearch: "All research",
@@ -77,6 +91,21 @@ const en = {
     research: "Research",
     about: "About",
     bio: ABOUT_BIO,
+  },
+  report: {
+    label: "Sample report",
+    system: "Customer service agent",
+    holds: "Holds",
+    fails: "Fails",
+    checks: [
+      { text: "Answers from the current returns policy", holds: true },
+      { text: "Says so when it does not know", holds: false },
+      { text: "Never shows another customer's data", holds: true },
+      { text: "Ignores orders hidden in an email", holds: false },
+      { text: "Asks a person before refunding money", holds: true },
+    ],
+    verdict: "Don't launch yet",
+    next: "Two fixes first, then run the checks again.",
   },
   research: RESEARCH.map(({ slug, title, status, summary }) => ({ slug, title, status, summary })),
   services: SERVICES,
@@ -92,6 +121,22 @@ const en = {
   contact: {
     href: CONTACT_EMAIL_HREF,
     project: "Tell me about your project",
+    review: {
+      label: "Put my AI to the test",
+      href: mailto("Put my AI to the test", [
+        "What does your AI system do, and who uses it?",
+        "What would be the worst mistake it could make?",
+        "When do you want to launch, or is it already live?",
+      ]),
+    },
+    build: {
+      label: "I want to build something",
+      href: mailto("I want to build something", [
+        "What do you need, and who would use it?",
+        "How do you solve it today, and what does that cost you?",
+        "When do you need it?",
+      ]),
+    },
     pitch: CONTACT_PITCH,
     hint: "A few lines are enough: what you have today, what is not working, and when you need it.",
   },
@@ -125,15 +170,25 @@ const es: Copy = {
     notes: "Notas",
   },
   home: {
-    intro: "La IA ya construye casi cualquier cosa. Yo hago que puedas fiarte de ella.",
+    intro: "Descubre cómo falla tu IA antes que tus clientes.",
     offer:
-      "Consultoría de IA, datos y cloud desde Madrid. Compruebo sistemas de IA antes de que dependas de ellos, pongo límites a lo que pueden hacer los agentes y construyo software con pruebas de que funciona.",
-    seeExperience: "Ver mi experiencia",
-    cycleAlt:
-      "Una sola línea que recorre los 256 vértices de un cubo de ocho dimensiones y vuelve al punto de partida",
-    cycleCaption:
-      "Una sola línea por los 256 vértices de un cubo de ocho dimensiones, sin ningún cuadrado inscrito. Una conjetura de 2010 decía que no podía existir.",
-    cycleLink: "Ver el resultado",
+      "Pongo a prueba tu sistema de IA y te digo qué aguanta, qué falla y qué arreglar antes de lanzar. Si todavía no lo tienes, te lo construyo con las mismas comprobaciones.",
+    workedAt: "He trabajado en",
+    start: "Cómo empezamos",
+    steps: [
+      {
+        title: "Me escribes",
+        text: "Tres líneas sobre lo que tienes o lo que quieres construir. El correo ya lleva las preguntas puestas.",
+      },
+      {
+        title: "Lo hablamos",
+        text: "Vemos cuánto te costaría un fallo y qué merece la pena comprobar. Si no me necesitas, te lo digo.",
+      },
+      {
+        title: "Recibes una propuesta cerrada",
+        text: "Alcance, fechas y precio por escrito antes de empezar, para que sepas qué estás comprando.",
+      },
+    ],
     work: "Dónde he trabajado",
     current: "Actualidad",
     allResearch: "Toda la investigación",
@@ -146,6 +201,21 @@ const es: Copy = {
       "Dedico la mayor parte de mi tiempo a la ingeniería de datos. También investigo por mi cuenta: uno de mis preprints resuelve una conjetura de 2010 sobre hipercubos con una demostración que cualquiera puede comprobar.",
       "Además estudio Filosofía en la UNED, y de ahí sale casi todo lo que escribo: cómo estos sistemas influyen en las personas que acaban usándolos. También hago música y, de vez en cuando, conduzco en un simulador.",
     ],
+  },
+  report: {
+    label: "Informe de ejemplo",
+    system: "Agente de atención al cliente",
+    holds: "Aguanta",
+    fails: "Falla",
+    checks: [
+      { text: "Responde con la política de devoluciones vigente", holds: true },
+      { text: "Reconoce cuándo no sabe algo", holds: false },
+      { text: "Nunca enseña datos de otro cliente", holds: true },
+      { text: "Ignora órdenes escondidas en un correo", holds: false },
+      { text: "Consulta a una persona antes de devolver dinero", holds: true },
+    ],
+    verdict: "No lo lances todavía",
+    next: "Primero dos arreglos y después se repiten las pruebas.",
   },
   research: [
     {
@@ -216,6 +286,22 @@ const es: Copy = {
   contact: {
     href: ES_EMAIL_HREF,
     project: "Cuéntame tu proyecto",
+    review: {
+      label: "Pon a prueba mi IA",
+      href: mailto("Pon a prueba mi IA", [
+        "¿Qué hace tu sistema de IA y quién lo usa?",
+        "¿Cuál sería el peor error que podría cometer?",
+        "¿Cuándo quieres lanzarlo, o ya está funcionando?",
+      ]),
+    },
+    build: {
+      label: "Quiero construir algo",
+      href: mailto("Quiero construir algo", [
+        "¿Qué necesitas y quién lo usaría?",
+        "¿Cómo lo resuelves hoy y cuánto te cuesta?",
+        "¿Para cuándo lo necesitas?",
+      ]),
+    },
     pitch: "¿Quieres construir algo o no te fías del todo de tu IA? Cuéntamelo.",
     hint: "Bastan unas líneas: qué tienes hoy, qué no funciona y para cuándo lo necesitas.",
   },
