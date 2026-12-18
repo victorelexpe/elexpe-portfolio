@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
 import { SimRacing } from "@/components/SimRacing";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,9 +11,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function SimRacingPage() {
   return (
-    <main className="mx-auto max-w-measure px-6 py-16 sm:py-20 lg:max-w-6xl 2xl:max-w-7xl">
+    <main>
       <SimRacing />
-      <Footer />
     </main>
   );
 }

@@ -1,7 +1,8 @@
 import "./globals.css";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { alternateTypes, siteMetadata } from "./lib/metadata";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SiteStructuredData } from "@/components/StructuredData";
 import { Analytics } from "@vercel/analytics/react";
@@ -13,17 +14,10 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-const plexSans = IBM_Plex_Sans({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-sans",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  variable: "--font-plex-mono",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -61,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef4f5",
+  themeColor: "#68b6ff",
 };
 
 export default function RootLayout({
@@ -70,13 +64,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${newsreader.variable}`}>
       <head>
         <SiteStructuredData />
       </head>
       <body>
         <Nav />
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>

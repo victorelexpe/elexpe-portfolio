@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const siteMetadata = {
-  title: "Victor Elexpe — Data, Cloud & AI Systems",
+  title: "Victor Elexpe — Data, Cloud & AI Consultant in Madrid",
   description:
-    "I build data, cloud, and AI systems designed to still make sense once the hype fades. Based in Madrid.",
+    "Data, cloud, and AI consultant in Madrid. I build data platforms, Google Cloud architecture, and AI systems that work in production.",
   siteUrl: "https://elexpe.dev",
   siteName: "Victor Elexpe",
   author: "Victor Elexpe",
@@ -13,6 +13,9 @@ export const siteMetadata = {
   keywords: [
     "Victor Elexpe",
     "AI Platform Architect",
+    "AI consultant Madrid",
+    "Data consultant",
+    "Google Cloud consultant",
     "Data Engineer",
     "Cloud Architect",
     "Data Platforms",
@@ -26,6 +29,13 @@ export const siteMetadata = {
 
 export const absoluteUrl = (path = "/") => new URL(path, siteMetadata.siteUrl).toString();
 
+// hreflang URLs for a page that exists in both languages.
+export const languageUrls = (paths: { en: string; es: string }) => ({
+  en: absoluteUrl(paths.en),
+  es: absoluteUrl(paths.es),
+  "x-default": absoluteUrl(paths.en),
+});
+
 // Feeds every page advertises. Kept here because a page's `alternates` replaces
 // the layout's instead of merging with it.
 export const alternateTypes = {
@@ -35,35 +45,47 @@ export const alternateTypes = {
 
 type PageMetadataOptions = {
   title?: string;
+  // Used as is, without the site name after it.
+  absoluteTitle?: string;
   description: string;
   path: string;
   type?: "website" | "profile" | "article";
   publishedTime?: string;
+  locale?: "en" | "es";
+  // Path of this page in each language, when it has a translation.
+  languages?: { en: string; es: string };
 };
 
 // Canonical, Open Graph and Twitter tags for one page. The share image comes
 // from the route's own `opengraph-image`, so it is not set here.
 export const pageMetadata = ({
   title,
+  absoluteTitle,
   description,
   path,
   type = "website",
   publishedTime,
+  locale = "en",
+  languages,
 }: PageMetadataOptions): Metadata => {
-  const fullTitle = title ? `${title} | ${siteMetadata.siteName}` : siteMetadata.title;
+  const fullTitle = absoluteTitle ? absoluteTitle : title ? `${title} | ${siteMetadata.siteName}` : siteMetadata.title;
   const url = absoluteUrl(path);
 
   return {
-    ...(title ? { title } : {}),
+    ...(absoluteTitle ? { title: { absolute: absoluteTitle } } : title ? { title } : {}),
     description,
-    alternates: { canonical: url, types: alternateTypes },
+    alternates: {
+      canonical: url,
+      types: alternateTypes,
+      ...(languages ? { languages: languageUrls(languages) } : {}),
+    },
     openGraph: {
       type,
       url,
       title: fullTitle,
       description,
       siteName: siteMetadata.siteName,
-      locale: siteMetadata.locale,
+      locale: locale === "es" ? "es_ES" : siteMetadata.locale,
       ...(type === "article"
         ? { publishedTime, authors: [absoluteUrl("/")] }
         : {}),

@@ -1,25 +1,44 @@
 import type { MetadataRoute } from "next";
-import { NOTES } from "./lib/constants";
-import { absoluteUrl } from "./lib/metadata";
+import { NOTES, RESEARCH } from "./lib/constants";
+import { PATHS } from "./lib/copy";
+import { absoluteUrl, languageUrls } from "./lib/metadata";
+import { RESEARCH_RESULTS, researchPath } from "./lib/research";
+
+// ISO dates sort alphabetically.
+const latestDate = (items: { date: string }[]) =>
+  items.map((item) => item.date).sort().at(-1);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latest = NOTES[0].date;
-
+  // Pages without dated content leave `lastModified` out rather than guess it.
   const pages = [
-    { path: "/", priority: 1 },
-    { path: "/what-i-do", priority: 0.8 },
+    ...Object.values(PATHS.home).map((path) => ({
+      path,
+      priority: 1,
+      lastModified: latestDate([...NOTES, ...RESEARCH]),
+      alternates: { languages: languageUrls(PATHS.home) },
+    })),
+    ...Object.values(PATHS.consulting).map((path) => ({
+      path,
+      priority: 0.9,
+      alternates: { languages: languageUrls(PATHS.consulting) },
+    })),
     { path: "/experience", priority: 0.8 },
-    { path: "/research", priority: 0.8 },
-    { path: "/notes", priority: 0.8 },
+    { path: "/research", priority: 0.8, lastModified: latestDate(RESEARCH) },
+    { path: "/notes", priority: 0.8, lastModified: latestDate(NOTES) },
     { path: "/sim-racing", priority: 0.4 },
   ];
 
   return [
-    ...pages.map(({ path, priority }) => ({
+    ...pages.map(({ path, ...page }) => ({
       url: absoluteUrl(path),
-      lastModified: latest,
       changeFrequency: "monthly" as const,
-      priority,
+      ...page,
+    })),
+    ...RESEARCH_RESULTS.map((item) => ({
+      url: absoluteUrl(researchPath(item)),
+      lastModified: item.date,
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
     })),
     ...NOTES.map((note) => ({
       url: absoluteUrl(`/notes/${note.slug}`),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/Footer";
+import { PageHeader } from "@/components/PageHeader";
 import { NoteStructuredData } from "@/components/StructuredData";
 import { NOTES } from "@/lib/constants";
 import { pageMetadata, siteMetadata } from "@/lib/metadata";
@@ -51,51 +51,43 @@ export default async function NotePage({ params }: NotePageProps) {
   const upcoming = nextNote(note.slug);
 
   return (
-    <main className="mx-auto max-w-measure px-6 py-16 sm:py-20">
+    <main>
       <NoteStructuredData note={note} />
       <article>
-        <Link
-          href="/notes"
-          className="font-sans text-meta text-ink-faint transition-colors hover:text-accent"
+        <PageHeader
+          title={note.title}
+          before={
+            <Link href="/notes" className="link-plain font-medium">
+              Notes
+            </Link>
+          }
         >
-          ← Notes
-        </Link>
+          <p className="mt-8 text-meta">
+            By{" "}
+            <Link href="/" rel="author" className="hover:underline">
+              {siteMetadata.author}
+            </Link>{" "}
+            · <time dateTime={note.date}>{formatDate(note.date)}</time> · {readingTime(note)}
+          </p>
+        </PageHeader>
 
-        <h1 className="mt-6 font-serif text-page-title text-ink">
-          {note.title}
-        </h1>
-
-        <p className="mt-4 font-sans text-meta text-ink-faint">
-          By{" "}
-          <Link href="/" rel="author" className="text-ink-muted transition-colors hover:text-accent">
-            {siteMetadata.author}
-          </Link>{" "}
-          · <time dateTime={note.date}>{formatDate(note.date)}</time> · {readingTime(note)}
-        </p>
-
-        <div className="mt-12 space-y-6 font-serif text-editorial text-ink-muted">
+        <div className="mx-auto max-w-[44rem] space-y-6 px-6 py-16 font-serif text-reading sm:py-20">
           {note.paragraphs.map((paragraph, index) => (
-            <p
-              key={paragraph}
-              className={index === 0 ? "text-xl leading-relaxed text-ink" : undefined}
-            >
+            <p key={paragraph} className={index === 0 ? "text-[1.625rem] leading-snug" : undefined}>
               {paragraph}
             </p>
           ))}
         </div>
       </article>
 
-      <Link
-        href={`/notes/${upcoming.slug}`}
-        className="group mt-16 block border-t border-rule pt-5"
-      >
-        <span className="font-sans text-meta text-ink-faint">Next</span>
-        <span className="mt-1 block font-serif text-note-title text-ink transition-colors group-hover:text-accent">
-          {upcoming.title} →
-        </span>
-      </Link>
-
-      <Footer />
+      <div className="mx-auto max-w-[44rem] px-6 pb-24">
+        <Link href={`/notes/${upcoming.slug}`} className="group block border-t-2 border-ink pt-5">
+          <span className="text-meta text-ink-faint">Next note</span>
+          <span className="display mt-1 block text-section group-hover:underline group-hover:decoration-signal group-hover:decoration-4 group-hover:underline-offset-4">
+            {upcoming.title}
+          </span>
+        </Link>
+      </div>
     </main>
   );
 }

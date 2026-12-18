@@ -1,13 +1,13 @@
+import { COPY } from "@/lib/copy";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard } from "@/lib/ogImage";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "What I do — Victor Elexpe";
+export const alt = "Victor Elexpe — Consultoría de datos, cloud e IA en Madrid";
 
 export default function OgImage() {
   return renderOgCard({
-    eyebrow: "What I do",
-    title: "Data platforms, cloud architecture, and AI in production",
-    subtitle: "Three layers I build and look after.",
+    eyebrow: "Consultoría de datos, cloud e IA",
+    title: COPY.es.home.intro,
   });
 }

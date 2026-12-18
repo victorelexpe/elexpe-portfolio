@@ -2,6 +2,7 @@ import {
   ABOUT_BIO,
   EDUCATION,
   HOME_INTRO,
+  HOME_OFFER,
   NOTES,
   RESEARCH,
   SECTORS,
@@ -11,6 +12,7 @@ import {
   WORK_EXPERIENCE,
 } from "./constants";
 import { absoluteUrl, siteMetadata } from "./metadata";
+import { researchPath } from "./research";
 
 // llms.txt (https://llmstxt.org): a Markdown map of the site for LLMs and agents,
 // built from the same data as the pages so it never drifts.
@@ -20,18 +22,21 @@ export const buildLlmsTxt = ({ full }: { full: boolean }) => {
     "",
     `> ${HOME_INTRO} ${siteMetadata.author} is an AI Platform Architect based in Madrid, founder of Almanzor Cloud, who writes about how technology shapes the people who use it.`,
     "",
+    HOME_OFFER,
+    "",
     ...ABOUT_BIO.flatMap((paragraph) => [paragraph, ""]),
-    "## What I do",
+    "## Consulting",
     "",
     ...SERVICES.map((service) => `- **${service.title}**: ${service.description}`),
     `- Sectors: ${SECTORS.map((item) => `${item.sector} (${item.company})`).join(", ")}`,
-    `- More: [What I do](${absoluteUrl("/what-i-do")})`,
+    `- More: [Consulting](${absoluteUrl("/consulting")})`,
+    `- In Spanish: [Inicio](${absoluteUrl("/es")}), [Consultoría](${absoluteUrl("/es/consultoria")})`,
     "",
     "## Experience",
     "",
     ...WORK_EXPERIENCE.map(
       (item) =>
-        `- [${item.company}](${item.url}): ${item.role}${"current" in item && item.current ? " (current)" : ""}`,
+        `- [${item.company}](${item.url}): ${item.role}${item.current ? " (current)" : ""}`,
     ),
     "",
     "## Education",
@@ -44,7 +49,7 @@ export const buildLlmsTxt = ({ full }: { full: boolean }) => {
     "",
     ...RESEARCH.map(
       (item) =>
-        `- [${item.title}](${absoluteUrl(`/research#${item.slug}`)}) (${item.status.toLowerCase()}): ${item.summary}${item.links.length ? ` Links: ${item.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : ""}`,
+        `- [${item.title}](${absoluteUrl(researchPath(item))}) (${item.status.toLowerCase()}): ${item.summary}${item.links.length ? ` Links: ${item.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : ""}`,
     ),
     "",
     "## Notes",

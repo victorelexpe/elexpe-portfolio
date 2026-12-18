@@ -7,7 +7,7 @@ export const alt = "Sim racing — Victor Elexpe";
 export default function OgImage() {
   return renderOgCard({
     eyebrow: "Sim racing",
-    title: "Best laps in a McLaren 720S GT3 Evo",
+    title: "Laps in a McLaren 720S GT3 Evo",
     subtitle: "Assetto Corsa Competizione and iRacing.",
   });
 }

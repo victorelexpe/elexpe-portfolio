@@ -14,22 +14,11 @@ export const TrackTile = ({ lap, index }: TrackTileProps) => {
   const duration = lapSeconds(lap.lengthKm);
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-paper/10 bg-paper/[0.03] p-5 transition-colors duration-300 hover:border-accent-bright/40 hover:bg-paper/[0.06]">
-      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider text-paper/50">
-        <span>
-          {lap.country} · {lap.lengthKm.toFixed(3)} km
-        </span>
-        {lap.game ? (
-          <span className="rounded border border-paper/20 px-1.5 py-0.5 text-paper/70">
-            {lap.game}
-          </span>
-        ) : null}
-      </div>
-
+    <article className="group border-t border-white/30 pt-5">
       <svg
         viewBox="0 0 100 100"
         aria-hidden="true"
-        className="my-4 h-40 w-full text-paper/35 transition-colors duration-300 group-hover:text-accent-bright"
+        className="h-56 w-full text-white transition-colors duration-300 group-hover:text-signal"
       >
         <path
           d={path}
@@ -37,12 +26,11 @@ export const TrackTile = ({ lap, index }: TrackTileProps) => {
           className="track-outline"
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.5}
+          strokeWidth={1.8}
           strokeLinejoin="round"
         />
         <g className="track-dot">
-          <circle r={3.5} className="fill-accent-bright/25" />
-          <circle r={1.8} className="fill-accent-bright" />
+          <circle r={2.6} className="fill-signal" />
           <animateMotion
             dur={`${duration}s`}
             begin={`-${(index * 1.3) % duration}s`}
@@ -52,23 +40,15 @@ export const TrackTile = ({ lap, index }: TrackTileProps) => {
         </g>
       </svg>
 
-      <h3 className="font-serif text-editorial text-paper">{lap.track}</h3>
-      <div className="mt-1 flex items-baseline justify-between gap-4">
-        <p
-          className={`font-mono text-3xl font-light tabular-nums tracking-[-0.08em] ${
-            !lap.time
-              ? "text-paper/25"
-              : lap.estimated
-                ? "text-accent-bright/60"
-                : "text-accent-bright"
-          }`}
-        >
-          {lap.time ?? "--:--.---"}
-        </p>
-        <p className="font-sans text-xs text-paper/40">
-          {!lap.time ? "No lap yet" : lap.estimated ? "Estimated" : "Best lap"}
-        </p>
+      <div className="mt-5 flex items-baseline justify-between gap-4">
+        <h2 className="text-title font-semibold">{lap.track}</h2>
+        {lap.time ? <p className="display text-section tabular-nums text-signal">{lap.time}</p> : null}
       </div>
+      <p className="mt-1 text-meta text-white/70">
+        {lap.lengthKm.toFixed(3)} km, {lap.country}
+        {lap.time ? ". Best lap" : ". No time yet"}
+        {lap.game ? ` in ${lap.game}` : ""}
+      </p>
     </article>
   );
 };

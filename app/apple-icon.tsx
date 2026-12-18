@@ -13,14 +13,14 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0e7c86",
+          backgroundColor: "#68b6ff",
         }}
       >
         <svg width="180" height="180" viewBox="0 0 64 64">
           <path
             d="M17 19 L32 45 L47 19"
             fill="none"
-            stroke="#eef4f5"
+            stroke="#16150f"
             strokeWidth="8"
             strokeLinecap="round"
             strokeLinejoin="round"

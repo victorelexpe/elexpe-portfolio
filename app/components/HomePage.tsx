@@ -1,0 +1,97 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ContactButton } from "@/components/ContactButton";
+import { HypercubeCycle } from "@/components/HypercubeCycle";
+import { NoteList } from "@/components/NoteList";
+import { ResearchSection } from "@/components/ResearchSection";
+import { ServiceList } from "@/components/ServiceList";
+import { ProfilePageStructuredData } from "@/components/StructuredData";
+import { WorkList } from "@/components/WorkList";
+import { NOTES } from "@/lib/constants";
+import { COPY, PATHS, type Locale } from "@/lib/copy";
+
+export const HomePage = ({ locale }: { locale: Locale }) => {
+  const copy = COPY[locale];
+  const { home, contact, services } = copy;
+
+  return (
+    <main>
+      <ProfilePageStructuredData locale={locale} />
+
+      <section className="bg-signal">
+        <div className="shell grid items-center gap-x-12 gap-y-14 pb-16 pt-10 lg:min-h-[min(calc(100svh-4rem),56rem)] lg:grid-cols-12 lg:pb-12 lg:pt-6">
+          <div className="lg:col-span-7">
+            <h1 className="display text-hero">{home.intro}</h1>
+            <p className="mt-8 max-w-xl text-lead">{home.offer}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <ContactButton href={contact.href} label={contact.project} />
+              <Link href="/experience" hrefLang="en" className="link-plain font-medium">
+                {home.seeExperience}
+              </Link>
+            </div>
+          </div>
+
+          <figure className="mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none">
+            <HypercubeCycle label={home.cycleAlt} className="w-full" />
+            <figcaption className="mx-auto mt-4 max-w-sm text-meta">
+              {home.cycleCaption}{" "}
+              <Link href="/research/square-free-hamiltonian-cycles" hrefLang="en" className="link-plain font-medium">
+                {home.cycleLink}
+              </Link>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="shell py-20 sm:py-28">
+        <h2 className="display mb-12 text-page-title">{home.help}</h2>
+        <ServiceList services={services} />
+        <p className="mt-10">
+          <Link href={PATHS.consulting[locale]} className="link font-medium">
+            {home.moreConsulting}
+          </Link>
+        </p>
+      </section>
+
+      <ResearchSection copy={copy} />
+
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <Image
+              src="/profile.jpeg"
+              alt="Victor Elexpe"
+              width={560}
+              height={560}
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              className="aspect-square w-full max-w-md object-cover grayscale lg:col-span-5 lg:max-w-none"
+            />
+            <div className="lg:col-span-6 lg:col-start-7">
+              <h2 className="display text-page-title">{home.about}</h2>
+              <div className="mt-8 space-y-5 text-lead text-white/85">
+                {home.bio.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+          <h2 className="display mb-8 mt-24 text-section">{home.work}</h2>
+          <WorkList current={home.current} />
+        </div>
+      </section>
+
+      {/* Notes are only in English. */}
+      {locale === "en" ? (
+        <section className="shell py-20 sm:py-28">
+          <h2 className="display mb-12 text-page-title">Notes</h2>
+          <NoteList notes={NOTES.slice(0, 4)} />
+          <p className="mt-10">
+            <Link href="/notes" className="link font-medium">
+              All notes
+            </Link>
+          </p>
+        </section>
+      ) : null}
+    </main>
+  );
+};

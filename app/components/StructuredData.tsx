@@ -1,5 +1,7 @@
 import { EDUCATION, NOTES, SERVICES, SOCIAL_LINKS, WORK_EXPERIENCE } from "@/lib/constants";
+import { COPY, PATHS, type Locale } from "@/lib/copy";
 import { absoluteUrl, siteMetadata } from "@/lib/metadata";
+import { researchPath, type ResearchResult } from "@/lib/research";
 
 type Note = (typeof NOTES)[number];
 
@@ -34,7 +36,7 @@ const person = {
     "Google Cloud",
     "Philosophy of Technology",
   ],
-  worksFor: WORK_EXPERIENCE.filter((item) => "current" in item && item.current).map(
+  worksFor: WORK_EXPERIENCE.filter((item) => item.current).map(
     (item) => organization(item.company, item.url),
   ),
   alumniOf: EDUCATION.filter((item) => !item.inProgress).map((item) =>
@@ -66,12 +68,13 @@ export const SiteStructuredData = () => (
 );
 
 // Home: the page is about the person.
-export const ProfilePageStructuredData = () => (
+export const ProfilePageStructuredData = ({ locale }: { locale: Locale }) => (
   <JsonLd
     data={{
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      url: absoluteUrl("/"),
+      url: absoluteUrl(PATHS.home[locale]),
+      inLanguage: locale,
       isPartOf: { "@id": WEBSITE_ID },
       mainEntity: { "@id": PERSON_ID },
     }}
@@ -137,3 +140,56 @@ export const NoteStructuredData = ({ note }: { note: Note }) => {
     />
   );
 };
+
+export const ResearchStructuredData = ({ result }: { result: ResearchResult }) => {
+  const url = absoluteUrl(researchPath(result));
+  const doiUrl = `https://doi.org/${result.article.doi}`;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "@id": `${url}#article`,
+            headline: result.title,
+            description: result.article.description,
+            abstract: result.summary,
+            url,
+            mainEntityOfPage: url,
+            image: `${url}/opengraph-image`,
+            datePublished: result.date,
+            creativeWorkStatus: result.status,
+            inLanguage: siteMetadata.language,
+            author: { "@id": PERSON_ID },
+            identifier: { "@type": "PropertyValue", propertyID: "DOI", value: result.article.doi },
+            sameAs: doiUrl,
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "Research", item: absoluteUrl("/research") },
+              { "@type": "ListItem", position: 3, name: result.title, item: url },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+};
+
+export const ConsultingStructuredData = ({ locale }: { locale: Locale }) => (
+  <JsonLd
+    data={{
+      "@context": "https://schema.org",
+      "@graph": COPY[locale].services.map((service) => ({
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+        url: absoluteUrl(PATHS.consulting[locale]),
+        provider: { "@id": PERSON_ID },
+      })),
+    }}
+  />
+);

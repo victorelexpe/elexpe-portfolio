@@ -9,6 +9,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/what-i-do",
+        destination: "/consulting",
+        permanent: true,
+      },
+      {
         source: "/about",
         destination: "/",
         permanent: true,

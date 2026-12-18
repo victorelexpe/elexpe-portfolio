@@ -11,7 +11,10 @@ export const SOCIAL_LINKS = {
 export const HOME_INTRO =
   "I build data, cloud, and AI systems designed to still make sense once the hype fades.";
 
-export const WORK_EXPERIENCE = [
+export const HOME_OFFER =
+  "I'm a data, cloud, and AI consultant based in Madrid. I help companies build platforms on Google Cloud, fix the ones that have become hard to change, and get AI out of the demo and into daily use.";
+
+export const WORK_EXPERIENCE: { company: string; role: string; url: string; current?: boolean }[] = [
   {
     company: "Almanzor Cloud",
     role: "Founder & AI Platform Architect",
@@ -42,7 +45,7 @@ export const WORK_EXPERIENCE = [
 ];
 
 export const NAV_LINKS = [
-  { href: "/what-i-do", label: "What I do" },
+  { href: "/consulting", label: "Consulting" },
   { href: "/experience", label: "Experience" },
   { href: "/research", label: "Research" },
   { href: "/notes", label: "Notes" },
@@ -54,16 +57,19 @@ export const SERVICES = [
     title: "Data platforms",
     description:
       "Pipelines, models, and governance that teams can trust today and still understand a year from now.",
+    problem: "Nobody fully trusts the numbers, and every new report starts from scratch.",
   },
   {
     title: "Cloud architecture",
     description:
       "Infrastructure on Google Cloud that is boring in the best way: observable, cost-aware, and easy to change.",
+    problem: "The cloud bill keeps growing, and nobody dares to touch what is running.",
   },
   {
     title: "AI in production",
     description:
       "Taking AI from a promising demo to something people rely on every day, with evaluation, guardrails, and a clear owner.",
+    problem: "The AI demo impressed everyone, but it never became something people use.",
   },
 ];
 
@@ -97,14 +103,13 @@ export const SIM_RACING = {
   platforms: ["Assetto Corsa Competizione", "iRacing"],
   car: "McLaren 720S GT3 Evo",
   rig: "Logitech G920",
-  // Estimated laps apply the Nürburgring 24h gap (8:20 vs ~8:05 fast GT3, +3.1%)
-  // to fast GT3 reference times. Replace with real laps and drop `estimated`.
+  // Only real laps. `time: null` until there is one.
   laps: [
-    { track: "Spa-Francorchamps", outline: "spa", country: "BE", lengthKm: 7.004, time: "2:20.7", estimated: true },
-    { track: "Silverstone", outline: "silverstone", country: "GB", lengthKm: 5.891, time: "2:01.1", estimated: true },
-    { track: "Barcelona-Catalunya", outline: "barcelona", country: "ES", lengthKm: 4.657, time: "1:45.7", estimated: true },
-    { track: "Mount Panorama", outline: "bathurst", country: "AU", lengthKm: 6.213, time: "2:03.7", estimated: true },
-    { track: "Suzuka", outline: "suzuka", country: "JP", lengthKm: 5.807, time: "2:02.2", estimated: true },
+    { track: "Spa-Francorchamps", outline: "spa", country: "BE", lengthKm: 7.004, time: null },
+    { track: "Silverstone", outline: "silverstone", country: "GB", lengthKm: 5.891, time: null },
+    { track: "Barcelona-Catalunya", outline: "barcelona", country: "ES", lengthKm: 4.657, time: null },
+    { track: "Mount Panorama", outline: "bathurst", country: "AU", lengthKm: 6.213, time: null },
+    { track: "Suzuka", outline: "suzuka", country: "JP", lengthKm: 5.807, time: null },
     { track: "Nürburgring 24h", outline: "nurburgring24h", country: "DE", lengthKm: 25.378, time: "8:20" },
   ] as SimLap[],
 };
@@ -115,13 +120,31 @@ export type SimLap = {
   country: string;
   lengthKm: number;
   time: string | null;
-  estimated?: boolean;
   game?: "ACC" | "iRacing";
 };
 
 export type ResearchLink = { label: string; href: string };
 
-export const RESEARCH = [
+// The long version of a result, shown on its own page at /research/<slug>.
+export type ResearchArticle = {
+  description: string;
+  doi: string;
+  figure: "hypercube" | "alquerque";
+  sections: { heading: string; paragraphs: string[] }[];
+};
+
+export type ResearchItem = {
+  slug: string;
+  title: string;
+  status: string;
+  date: string;
+  summary: string;
+  detail: string;
+  links: ResearchLink[];
+  article?: ResearchArticle;
+};
+
+export const RESEARCH: ResearchItem[] = [
   {
     slug: "square-free-hamiltonian-cycles",
     title: "Square-free Hamiltonian cycles of the hypercube",
@@ -134,7 +157,42 @@ export const RESEARCH = [
     links: [
       { label: "Preprint", href: "https://doi.org/10.5281/zenodo.24638273" },
       { label: "Code and certificates", href: "https://github.com/victorelexpe/inscribed-squares-hypercube" },
-    ] as ResearchLink[],
+    ],
+    article: {
+      description:
+        "A Hamiltonian cycle of the n-dimensional hypercube can avoid every inscribed square if and only if n ≥ 8. The question, the proof, and how to check it.",
+      doi: "10.5281/zenodo.24638273",
+      figure: "hypercube",
+      sections: [
+        {
+          heading: "The question",
+          paragraphs: [
+            "The n-dimensional hypercube has 2ⁿ corners, and each one is joined to the n corners that differ from it in a single coordinate. A Hamiltonian cycle is a closed route along those edges that visits every corner exactly once.",
+            "Such a route contains an inscribed square when it uses two opposite edges of some four-corner face. In 2010, Sagols and Morales-Luna conjectured that this is unavoidable: every Hamiltonian cycle, in every dimension, has one.",
+          ],
+        },
+        {
+          heading: "The answer",
+          paragraphs: [
+            "The conjecture is true from dimension 2 to dimension 7, and false from dimension 8 on. In eight dimensions there is room to avoid every square, and the same holds in every dimension above.",
+            "Dimension 8 goes further: its edges split into four square-free Hamiltonian cycles that share no edge.",
+          ],
+        },
+        {
+          heading: "How it was proved",
+          paragraphs: [
+            "Up to dimension 7, the problem becomes a logic formula. A SAT solver shows that it has no solution and leaves a certificate that a separate program, drat-trim, checks for dimensions 3 to 7. The certificate for dimension 7 also settles a case where the original proof had a gap, first pointed out in the Caleshu/math-conjectures repository.",
+            "From dimension 8 on, the proof is a construction. A lifting theorem turns a suitable pair of cycles in dimension n into one in dimension n + 3, so explicit pairs for dimensions 8, 9 and 10 cover all the rest. This half is formally verified in Lean 4.",
+          ],
+        },
+        {
+          heading: "Check it yourself",
+          paragraphs: [
+            "The repository includes the cycles, the base pairs, the Lean proof, and a guide for reviewers. The standalone checkers are short Python scripts that use only the standard library and import nothing from the code that found the results.",
+          ],
+        },
+      ],
+    },
   },
   {
     slug: "cercar-la-liebre",
@@ -148,7 +206,43 @@ export const RESEARCH = [
     links: [
       { label: "Preprint", href: "https://doi.org/10.5281/zenodo.25241831" },
       { label: "Code and results", href: "https://github.com/victorelexpe/cercar-la-liebre-solved" },
-    ] as ResearchLink[],
+    ],
+    article: {
+      description:
+        "Cercar la liebre, the hunt game in Alfonso X's Libro de los juegos (1283), solved under 18 readings of its rules: twelve hunters always trap the hare.",
+      doi: "10.5281/zenodo.25241831",
+      figure: "alquerque",
+      sections: [
+        {
+          heading: "The game",
+          paragraphs: [
+            "Cercar la liebre, “corner the hare”, appears on folio 91v of the book of games that Alfonso X had made in 1283. The historian H. J. R. Murray called it the earliest example of a hunt game.",
+            "A single hare starts in the centre of a 5×5 alquerque board and moves first. It captures hunters by jumping over them and cannot be captured itself. Twelve, eleven or ten hunters try to enclose it until it has nowhere to go.",
+          ],
+        },
+        {
+          heading: "The problem with the rules",
+          paragraphs: [
+            "The manuscript leaves several things open: whether hunters may step backwards, which diagonals the board has, whether the hare can chain jumps, and where the extra hunters stand.",
+            "Instead of choosing one reading, I solved them all: 18 rule variants, with every placement of the extra hunters and either side moving first.",
+          ],
+        },
+        {
+          heading: "The answer",
+          paragraphs: [
+            "With twelve hunters, the hunters win in all 18 variants. With eleven or ten, they win in every variant that lets them move backwards; without backward moves, some starting positions are draws. The hare never wins from the start.",
+            "The manuscript says the hunters can do it, even with ten, if they know how to play well. It also says nine can never trap the hare. With nine, under the one set of rules tested, the hunters win only 1.0% of positions, and in all of those the hare is already nearly enclosed.",
+          ],
+        },
+        {
+          heading: "How it was checked",
+          paragraphs: [
+            "The solver works backwards from finished games to give every position its exact value, about 360 million positions per variant. A second program, which shares no code with the first, computes everything again by a different method.",
+            "The two agree on about 7.3 billion position values across 21 runs. To test the comparison itself, I planted five deliberate bugs in copies of the solver, and it caught all five.",
+          ],
+        },
+      ],
+    },
   },
   {
     slug: "insulin-dosing-safety",
@@ -159,7 +253,7 @@ export const RESEARCH = [
       "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing.",
     detail:
       "Thousands of people with type 1 diabetes let these systems decide their insulin every five minutes. Findings go to the maintainers first and are published once fixes ship.",
-    links: [] as ResearchLink[],
+    links: [],
   },
 ];
 
@@ -324,11 +418,12 @@ export const CONTACT_EMAIL_HREF = `${SOCIAL_LINKS.EMAIL}?subject=${encodeURIComp
 export const CONTACT_LINKS = [
   { href: CONTACT_EMAIL_HREF, label: "Email", detail: "Project inquiries", icon: "email" },
   { href: SOCIAL_LINKS.LINKEDIN, label: "LinkedIn", detail: "in/victorelexpe", icon: "linkedin" },
+  { href: SOCIAL_LINKS.GITHUB, label: "GitHub", detail: "victorelexpe", icon: "github" },
   { href: SOCIAL_LINKS.TWITTER, label: "X", detail: "@elexpeDev", icon: "x" },
 ] as const;
 
 export const ABOUT_BIO = [
   "I work where data platforms, cloud infrastructure, and AI meet — mostly on the part that has to keep working long after the launch.",
-  "Most of my time goes to data engineering. I also make music, and occasionally drive a sim rig.",
-  "I'm also studying Philosophy at UNED, which is where most of my writing comes from: how these systems shape the people who end up using them.",
+  "Most of my time goes to data engineering. I also do independent research, including a preprint that settles a 2010 conjecture about hypercubes with a proof anyone can check.",
+  "I'm also studying Philosophy at UNED, which is where most of my writing comes from: how these systems shape the people who end up using them. I also make music, and occasionally drive a sim rig.",
 ];

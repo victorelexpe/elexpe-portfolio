@@ -5,18 +5,31 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   EmailIcon,
+  GitHubIcon,
   LinkedInIcon,
   XIcon,
 } from "@/components/icons/ContactIcons";
-import { CONTACT_LINKS, NAV_LINKS } from "@/lib/constants";
+import { COPY, localeOf, otherLanguagePath, PATHS, type Copy } from "@/lib/copy";
 
 const CONTACT_ICONS = {
   email: EmailIcon,
   linkedin: LinkedInIcon,
+  github: GitHubIcon,
   x: XIcon,
 };
 
-const ContactMenu = () => {
+const LanguageLink = ({ pathname, className }: { pathname: string; className: string }) => {
+  const locale = localeOf(pathname);
+  const target = locale === "en" ? "es" : "en";
+  const { label, title } = COPY[locale].switchLanguage;
+  return (
+    <Link href={otherLanguagePath(pathname)} hrefLang={target} lang={target} aria-label={title} title={title} className={className}>
+      {label}
+    </Link>
+  );
+};
+
+const ContactMenu = ({ copy }: { copy: Copy["nav"] }) => {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -45,9 +58,9 @@ const ContactMenu = () => {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 font-sans text-meta text-accent-ink transition-opacity hover:opacity-90"
+        className="inline-flex items-center gap-1.5 bg-ink px-4 py-2 text-meta font-semibold text-white transition-colors hover:bg-white hover:text-ink"
       >
-        Contact
+        {copy.contact}
         <svg
           viewBox="0 0 12 12"
           aria-hidden="true"
@@ -58,8 +71,8 @@ const ContactMenu = () => {
       </button>
 
       {open ? (
-        <ul className="absolute right-0 top-full mt-2 w-64 overflow-hidden rounded-xl border border-rule bg-paper p-1.5 shadow-lg shadow-ink/10">
-          {CONTACT_LINKS.map((link) => {
+        <ul className="absolute right-0 top-full mt-2 w-64 bg-ink p-2 text-white">
+          {copy.contactLinks.map((link) => {
             const Icon = CONTACT_ICONS[link.icon];
             const isEmail = link.icon === "email";
             return (
@@ -69,14 +82,14 @@ const ContactMenu = () => {
                   target={isEmail ? undefined : "_blank"}
                   rel={isEmail ? undefined : "noopener noreferrer"}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-accent/10"
+                  className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-signal hover:text-ink"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-accent" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   <span className="flex-1">
-                    <span className="block font-sans text-meta text-ink">
+                    <span className="block text-meta font-medium">
                       {link.label}
                     </span>
-                    <span className="block font-sans text-xs text-ink-faint">
+                    <span className="block text-sm opacity-75">
                       {link.detail}
                     </span>
                   </span>
@@ -90,7 +103,7 @@ const ContactMenu = () => {
   );
 };
 
-const MobileMenu = ({ pathname }: { pathname: string }) => {
+const MobileMenu = ({ pathname, copy }: { pathname: string; copy: Copy["nav"] }) => {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -117,14 +130,14 @@ const MobileMenu = ({ pathname }: { pathname: string }) => {
   }, [open]);
 
   return (
-    <div ref={menuRef} className="md:hidden">
+    <div ref={menuRef} className="lg:hidden">
       <button
         type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? copy.close : copy.open}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
-        className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent/10"
+        className="-mr-2 flex h-10 w-10 items-center justify-center text-ink"
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5">
           {open ? (
@@ -138,11 +151,11 @@ const MobileMenu = ({ pathname }: { pathname: string }) => {
       {open ? (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-b border-rule bg-paper shadow-lg shadow-ink/5"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto bg-signal"
         >
-          <nav aria-label="Mobile navigation" className="mx-auto max-w-measure px-6 py-4">
+          <nav aria-label={copy.mobile} className="shell pb-8 pt-2">
             <ul>
-              {NAV_LINKS.map((link) => {
+              {copy.links.map((link) => {
                 const isActive = pathname.startsWith(link.href);
                 return (
                   <li key={link.href}>
@@ -150,19 +163,20 @@ const MobileMenu = ({ pathname }: { pathname: string }) => {
                       href={link.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => setOpen(false)}
-                      className={`block py-2.5 font-serif text-note-title transition-colors hover:text-accent ${
-                        isActive ? "text-accent" : "text-ink"
-                      }`}
+                      className={`display block py-2 text-section ${isActive ? "underline decoration-4 underline-offset-4" : ""}`}
                     >
                       {link.label}
                     </Link>
                   </li>
                 );
               })}
+              <li>
+                <LanguageLink pathname={pathname} className="link-plain block py-2.5 font-medium" />
+              </li>
             </ul>
 
-            <ul className="mt-3 border-t border-rule pt-3">
-              {CONTACT_LINKS.map((link) => {
+            <ul className="mt-3 border-t-2 border-ink pt-3">
+              {copy.contactLinks.map((link) => {
                 const Icon = CONTACT_ICONS[link.icon];
                 const isEmail = link.icon === "email";
                 return (
@@ -172,11 +186,11 @@ const MobileMenu = ({ pathname }: { pathname: string }) => {
                       target={isEmail ? undefined : "_blank"}
                       rel={isEmail ? undefined : "noopener noreferrer"}
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-3 py-2.5 font-sans text-meta text-ink transition-colors hover:text-accent"
+                      className="flex items-center gap-3 py-2.5 text-meta font-medium"
                     >
-                      <Icon className="h-4 w-4 text-accent" />
+                      <Icon className="h-4 w-4" />
                       {link.label}
-                      <span className="text-ink-faint">{link.detail}</span>
+                      <span className="font-normal">{link.detail}</span>
                     </a>
                   </li>
                 );
@@ -191,38 +205,39 @@ const MobileMenu = ({ pathname }: { pathname: string }) => {
 
 export const Nav = () => {
   const pathname = usePathname();
+  const locale = localeOf(pathname);
+  const copy = COPY[locale].nav;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule/70 bg-paper/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-measure items-center justify-between gap-4 px-6 lg:max-w-6xl 2xl:max-w-7xl">
+    <header lang={locale} className="sticky top-0 z-40 bg-signal">
+      <div className="shell flex h-16 items-center justify-between gap-4">
         <Link
-          href="/"
-          className="font-serif text-lg text-ink transition-colors hover:text-accent"
-          aria-label="Victor Elexpe, home"
+          href={PATHS.home[locale]}
+          className="display text-title"
+          aria-label={copy.home}
         >
           Victor Elexpe
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((link) => {
+        <nav aria-label={copy.main} className="hidden items-center gap-6 lg:flex">
+          {copy.links.map((link) => {
             const isActive = pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`font-sans text-meta transition-colors hover:text-accent ${
-                  isActive ? "text-ink" : "text-ink-muted"
-                }`}
+                className={`text-meta font-medium decoration-2 underline-offset-8 hover:underline ${isActive ? "underline" : ""}`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <ContactMenu />
+          <LanguageLink pathname={pathname} className="text-meta font-medium decoration-2 underline-offset-8 hover:underline" />
+          <ContactMenu copy={copy} />
         </nav>
 
-        <MobileMenu pathname={pathname} />
+        <MobileMenu pathname={pathname} copy={copy} />
       </div>
     </header>
   );
