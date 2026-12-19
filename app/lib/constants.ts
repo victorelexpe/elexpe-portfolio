@@ -284,6 +284,14 @@ export type Contribution = {
 // Fixes sent to other people's projects. Set `accepted` once the pull request is merged.
 export const OPEN_SOURCE: Contribution[] = [
   {
+    project: "nightscout/Trio",
+    url: "https://github.com/nightscout/Trio",
+    language: "Swift",
+    summary:
+      "In this insulin delivery app, a temporary basal rate could go above the Max Basal set by the user. The fix is due in Trio 1.1.0.",
+    pullRequests: [{ number: 1886, accepted: true }],
+  },
+  {
     project: "Eseperio/verifactu-php",
     url: "https://github.com/Eseperio/verifactu-php",
     language: "PHP",

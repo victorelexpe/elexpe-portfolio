@@ -116,7 +116,7 @@ const en = {
   openSource: {
     title: "Open source",
     intro:
-      "I checked three open-source libraries for VERI*FACTU, the Spanish tax agency's invoicing system, against its rules and its test service. All three had bugs, so I sent the fixes to their authors.",
+      "Bugs I found and fixed in other people's projects: an insulin delivery app, and three libraries for VERI*FACTU, the Spanish tax agency's invoicing system, which I checked against its rules and its test service.",
     submitted: "Submitted",
     accepted: "Accepted",
     items: OPEN_SOURCE.map(({ project, summary }) => ({ project, summary })),
@@ -266,10 +266,15 @@ const es: Copy = {
   openSource: {
     title: "Código abierto",
     intro:
-      "Comprobé tres librerías de código abierto para VERI*FACTU, el sistema de facturación de la Agencia Tributaria, con sus normas y su servicio de pruebas. Las tres tenían fallos, así que envié los arreglos a sus autores.",
+      "Fallos que he encontrado y arreglado en proyectos de otros: una aplicación que administra insulina y tres librerías para VERI*FACTU, el sistema de facturación de la Agencia Tributaria, que comprobé con sus normas y su servicio de pruebas.",
     submitted: "Enviado",
     accepted: "Aceptado",
     items: [
+      {
+        project: "nightscout/Trio",
+        summary:
+          "En esta aplicación que administra insulina, una basal temporal podía superar el máximo fijado por el usuario. El arreglo saldrá en Trio 1.1.0.",
+      },
       {
         project: "Eseperio/verifactu-php",
         summary:
