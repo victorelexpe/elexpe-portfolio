@@ -3,21 +3,24 @@ import {
   CONTACT_EMAIL_HREF,
   CONTACT_LINKS,
   CONTACT_PITCH,
+  EDUCATION,
   HOME_INTRO,
   HOME_OFFER,
   NAV_LINKS,
+  OPEN_SOURCE,
   RESEARCH,
   SECTORS,
   SERVICES,
   SOCIAL_LINKS,
 } from "./constants";
 
-// Home, Consulting and its service pages exist in both languages; everything else is in English.
+// Home, Consulting, its service pages and Experience exist in both languages; everything else is in English.
 export type Locale = "en" | "es";
 
 export const PATHS = {
   home: { en: "/", es: "/es" },
   consulting: { en: "/consulting", es: "/es/consultoria" },
+  experience: { en: "/experience", es: "/es/experiencia" },
   aiVerification: {
     en: "/consulting/ai-verification",
     es: "/es/consultoria/verificacion-de-ia",
@@ -85,6 +88,8 @@ const en = {
     ],
     work: "Where I have worked",
     current: "Now",
+    // Companies whose name changes in this language.
+    companyNames: {} as Record<string, string>,
     allResearch: "All research",
     help: "How I can help",
     moreConsulting: "More about consulting",
@@ -108,6 +113,23 @@ const en = {
     next: "Two fixes first, then run the checks again.",
   },
   research: RESEARCH.map(({ slug, title, status, summary }) => ({ slug, title, status, summary })),
+  openSource: {
+    title: "Open source",
+    intro:
+      "I checked three open-source libraries for VERI*FACTU, the Spanish tax agency's invoicing system, against its rules and its test service. All three had bugs, so I sent the fixes to their authors.",
+    submitted: "Submitted",
+    accepted: "Accepted",
+    items: OPEN_SOURCE.map(({ project, summary }) => ({ project, summary })),
+  },
+  experience: {
+    title: "Experience",
+    intro:
+      "Telecom, media, insurance, and academia: different industries, the same job of building platforms that keep working after the launch.",
+    work: "Work",
+    education: "Education",
+    inProgress: "In progress",
+    degrees: EDUCATION.map(({ institution, degree }) => ({ institution, degree })),
+  },
   services: SERVICES,
   sectors: SECTORS,
   untangleAlt: "Nine tangled lines that end up parallel and in order",
@@ -151,7 +173,7 @@ const es: Copy = {
   nav: {
     links: [
       { href: PATHS.consulting.es, label: "Consultoría" },
-      { href: "/experience", label: "Experiencia" },
+      { href: PATHS.experience.es, label: "Experiencia" },
       { href: "/research", label: "Investigación" },
       { href: "/notes", label: "Notas" },
       { href: "/sim-racing", label: "Sim racing" },
@@ -191,6 +213,7 @@ const es: Copy = {
     ],
     work: "Dónde he trabajado",
     current: "Actualidad",
+    companyNames: { "Technical University of Madrid": "Universidad Politécnica de Madrid" },
     allResearch: "Toda la investigación",
     help: "Cómo puedo ayudarte",
     moreConsulting: "Más sobre consultoría",
@@ -240,6 +263,43 @@ const es: Copy = {
         "Comprobación del algoritmo de dosificación de OpenAPS y Trio frente a los límites de seguridad que promete, con pruebas basadas en propiedades. Encontró un caso en el que Trio podía poner una basal temporal por encima del máximo del usuario; el arreglo ya está aceptado y saldrá en Trio 1.1.0.",
     },
   ],
+  openSource: {
+    title: "Código abierto",
+    intro:
+      "Comprobé tres librerías de código abierto para VERI*FACTU, el sistema de facturación de la Agencia Tributaria, con sus normas y su servicio de pruebas. Las tres tenían fallos, así que envié los arreglos a sus autores.",
+    submitted: "Enviado",
+    accepted: "Aceptado",
+    items: [
+      {
+        project: "Eseperio/verifactu-php",
+        summary:
+          "Los nombres de empresa con «&» llegaban vacíos al XML, y al QR de la factura le faltaban el número y el importe que pide la Agencia Tributaria.",
+      },
+      {
+        project: "josemmo/Verifactu-PHP",
+        summary:
+          "Los números de factura con un espacio al principio o al final tenían mal la huella, y al importar un registro cambiaba la forma de escribir su hora UTC.",
+      },
+      {
+        project: "jalvarezz13/verifactu-python-sdk",
+        summary:
+          "Los números de factura con espacios dentro tenían mal la huella, y se aceptaban horas con un formato no válido.",
+      },
+    ],
+  },
+  experience: {
+    title: "Experiencia",
+    intro:
+      "Telecomunicaciones, medios, seguros y universidad: sectores distintos y el mismo trabajo, construir plataformas que sigan funcionando después del lanzamiento.",
+    work: "Trabajo",
+    education: "Formación",
+    inProgress: "En curso",
+    degrees: [
+      { institution: "UNED", degree: "Grado en Filosofía" },
+      { institution: "Universidad Politécnica de Madrid", degree: "Grado en Ingeniería de Computadores" },
+      { institution: "Universidad Tecnológica de Tallin", degree: "Erasmus · Ingeniería de Computadores" },
+    ],
+  },
   services: [
     {
       title: "Verificación de IA",

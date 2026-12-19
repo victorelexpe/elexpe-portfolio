@@ -30,7 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: languageUrls(PATHS[id]) },
       })),
     ),
-    { path: "/experience", priority: 0.8 },
+    ...Object.values(PATHS.experience).map((path) => ({
+      path,
+      priority: 0.8,
+      alternates: { languages: languageUrls(PATHS.experience) },
+    })),
     { path: "/research", priority: 0.8, lastModified: latestDate(RESEARCH) },
     { path: "/notes", priority: 0.8, lastModified: latestDate(NOTES) },
     { path: "/sim-racing", priority: 0.4 },

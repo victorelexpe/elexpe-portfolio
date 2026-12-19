@@ -4,6 +4,7 @@ import {
   HOME_INTRO,
   HOME_OFFER,
   NOTES,
+  OPEN_SOURCE,
   RESEARCH,
   SECTORS,
   SERVICES,
@@ -38,13 +39,20 @@ export const buildLlmsTxt = ({ full }: { full: boolean }) => {
     ),
     `- Sectors: ${SECTORS.map((item) => `${item.sector} (${item.company})`).join(", ")}`,
     `- More: [Consulting](${absoluteUrl("/consulting")})`,
-    `- In Spanish: [Inicio](${absoluteUrl("/es")}), [Consultoría](${absoluteUrl("/es/consultoria")})`,
+    `- In Spanish: [Inicio](${absoluteUrl("/es")}), [Consultoría](${absoluteUrl("/es/consultoria")}), [Experiencia](${absoluteUrl(PATHS.experience.es)})`,
     "",
     "## Experience",
     "",
     ...WORK_EXPERIENCE.map(
       (item) =>
         `- [${item.company}](${item.url}): ${item.role}${item.current ? " (current)" : ""}`,
+    ),
+    "",
+    "## Open source",
+    "",
+    ...OPEN_SOURCE.map(
+      (item) =>
+        `- [${item.project}](${item.url}) (${item.language}): ${item.summary} Pull requests: ${item.pullRequests.map(({ number, accepted }) => `[#${number}](${item.url}/pull/${number}) (${accepted ? "accepted" : "submitted"})`).join(", ")}.`,
     ),
     "",
     "## Education",

@@ -474,7 +474,7 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
         "Si con una base de datos y unos pocos informes te basta, todavía no necesitas una plataforma de datos. Una base de datos ordenada sale más barata y es más fácil de mantener.",
       background: {
         text: "He trabajado en ingeniería de datos en Telefónica y en arquitectura de plataformas en Havas Media Group. La ingeniería de datos sigue ocupando la mayor parte de mi tiempo.",
-        link: { href: "/experience", label: "Ver mi experiencia" },
+        link: { href: "/es/experiencia", label: "Ver mi experiencia" },
       },
       faq: [
         {
@@ -547,7 +547,7 @@ export const SERVICE_PAGES: Record<Locale, Record<ServicePageId, ServicePage>> =
         "Si tu factura es pequeña, las horas de optimizarla costarán más de lo que ahorres. Ejecuta la consulta de arriba, pon una cuota diaria y dedica el esfuerzo a otra cosa.",
       background: {
         text: "Trabajo en plataformas de datos y arquitectura cloud, así que veo la factura como un síntoma. Las tablas que nadie entiende y el trabajo hecho dos veces cuestan dinero, y también confianza.",
-        link: { href: "/experience", label: "Ver mi experiencia" },
+        link: { href: "/es/experiencia", label: "Ver mi experiencia" },
       },
       faq: [
         {

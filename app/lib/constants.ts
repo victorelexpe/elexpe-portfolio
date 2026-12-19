@@ -273,6 +273,51 @@ export const RESEARCH: ResearchItem[] = [
   },
 ];
 
+export type Contribution = {
+  project: string;
+  url: string;
+  language: string;
+  summary: string;
+  pullRequests: { number: number; accepted: boolean }[];
+};
+
+// Fixes sent to other people's projects. Set `accepted` once the pull request is merged.
+export const OPEN_SOURCE: Contribution[] = [
+  {
+    project: "Eseperio/verifactu-php",
+    url: "https://github.com/Eseperio/verifactu-php",
+    language: "PHP",
+    summary:
+      "Company names with “&” reached the XML empty, and the invoice QR code lacked the number and the total that the tax agency asks for.",
+    pullRequests: [
+      { number: 58, accepted: false },
+      { number: 59, accepted: false },
+    ],
+  },
+  {
+    project: "josemmo/Verifactu-PHP",
+    url: "https://github.com/josemmo/Verifactu-PHP",
+    language: "PHP",
+    summary:
+      "Invoice numbers with a space at either end got a wrong hash, and importing a record changed how its UTC time was written.",
+    pullRequests: [
+      { number: 91, accepted: false },
+      { number: 92, accepted: false },
+    ],
+  },
+  {
+    project: "jalvarezz13/verifactu-python-sdk",
+    url: "https://github.com/jalvarezz13/verifactu-python-sdk",
+    language: "Python",
+    summary:
+      "Invoice numbers with spaces inside got a wrong hash, and times in an invalid format were accepted.",
+    pullRequests: [
+      { number: 1, accepted: false },
+      { number: 2, accepted: false },
+    ],
+  },
+];
+
 export const NOTES = [
   {
     slug: "the-hidden-politics-of-convenience",

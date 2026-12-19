@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactButton } from "@/components/ContactButton";
 import { NoteList } from "@/components/NoteList";
+import { OpenSourceList } from "@/components/OpenSourceList";
 import { ResearchSection } from "@/components/ResearchSection";
 import { SampleReport } from "@/components/SampleReport";
 import { ServiceList } from "@/components/ServiceList";
@@ -12,7 +13,7 @@ import { COPY, PATHS, type Locale } from "@/lib/copy";
 
 export const HomePage = ({ locale }: { locale: Locale }) => {
   const copy = COPY[locale];
-  const { home, contact, report, sectors, services } = copy;
+  const { home, contact, openSource, report, sectors, services } = copy;
 
   return (
     <main>
@@ -84,6 +85,12 @@ export const HomePage = ({ locale }: { locale: Locale }) => {
 
       <ResearchSection copy={copy} />
 
+      <section className="shell py-20 sm:py-28">
+        <h2 className="display text-page-title">{openSource.title}</h2>
+        <p className="mb-12 mt-6 max-w-2xl text-lead">{openSource.intro}</p>
+        <OpenSourceList copy={openSource} />
+      </section>
+
       <section className="bg-ink py-20 text-white sm:py-28">
         <div className="shell">
           <div className="grid gap-12 lg:grid-cols-12">
@@ -105,7 +112,7 @@ export const HomePage = ({ locale }: { locale: Locale }) => {
             </div>
           </div>
           <h2 className="display mb-8 mt-24 text-section">{home.work}</h2>
-          <WorkList current={home.current} />
+          <WorkList copy={home} />
         </div>
       </section>
 
