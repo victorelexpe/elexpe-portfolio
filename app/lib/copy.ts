@@ -235,9 +235,9 @@ const es: Copy = {
     {
       slug: "insulin-dosing-safety",
       title: "Seguridad de los algoritmos abiertos de dosificación de insulina",
-      status: "En curso",
+      status: "Arreglo aceptado",
       summary:
-        "Comprobación del algoritmo de dosificación de OpenAPS y Trio frente a los límites de seguridad que promete, con pruebas basadas en propiedades.",
+        "Comprobación del algoritmo de dosificación de OpenAPS y Trio frente a los límites de seguridad que promete, con pruebas basadas en propiedades. Encontró un caso en el que Trio podía poner una basal temporal por encima del máximo del usuario; el arreglo ya está aceptado y saldrá en Trio 1.1.0.",
     },
   ],
   services: [

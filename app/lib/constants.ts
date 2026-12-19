@@ -263,13 +263,13 @@ export const RESEARCH: ResearchItem[] = [
   {
     slug: "insulin-dosing-safety",
     title: "Safety of open-source insulin-dosing algorithms",
-    status: "In progress",
-    date: "2026-12-15",
+    status: "Fix merged",
+    date: "2026-12-19",
     summary:
-      "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing.",
+      "Checking the dosing algorithm behind OpenAPS and Trio against the safety limits it promises, with property-based testing. It found a case where Trio could set a temporary basal rate above the user's Max Basal.",
     detail:
-      "Thousands of people with type 1 diabetes let these systems decide their insulin every five minutes. Findings go to the maintainers first and are published once fixes ship.",
-    links: [],
+      "Thousands of people with type 1 diabetes let these systems decide their insulin every five minutes. Millions of generated cases showed that the low temporary rate that comes with a microbolus skipped the Max Basal cap. I reported it privately to the maintainers, and the fix is merged into Trio's development branch, due in Trio 1.1.0.",
+    links: [{ label: "Fix in Trio (#1886)", href: "https://github.com/nightscout/Trio/pull/1886" }],
   },
 ];
 
